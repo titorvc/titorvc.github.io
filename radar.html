@@ -253,12 +253,13 @@
                 <input type="text" id="radar-search" class="radar-search-input" placeholder="Buscar por puesto, empresa o habilidad (ej. Python, RAG, Airflow, Perplexity, ElevenLabs, Remoto)..." />
                 <div class="radar-filter-group" id="radar-filters">
                     <button class="radar-filter-btn active" data-filter="all">Todas (Top)</button>
+                    <button class="radar-filter-btn" data-filter="latam_usd">🌎 LATAM / USD</button>
                     <button class="radar-filter-btn" data-filter="ai_ml_engineer">AI &amp; ML</button>
                     <button class="radar-filter-btn" data-filter="data_engineer">Data Eng</button>
                     <button class="radar-filter-btn" data-filter="python_backend_automation">Python / Backend</button>
                     <button class="radar-filter-btn" data-filter="data_analyst_bi">Analytics / BI</button>
                     <button class="radar-filter-btn" data-filter="music_audio_tech">Music / Audio</button>
-                    <button class="radar-filter-btn" data-filter="saved">⭐ Guardadas / Postuladas</button>
+                    <button class="radar-filter-btn" data-filter="saved">⭐ Guardadas / CRM</button>
                 </div>
             </div>
 
@@ -739,13 +740,15 @@
                         return false;
                     }
 
-                    // Si está activo el check de ocultar aplicadas, ignorar vacantes postuladas o en entrevista
-                    if (hideApplied && (st === 'applied' || st === 'interview')) {
+                    // Si está activo el check de ocultar aplicadas, ignorar vacantes postuladas, en entrevista o rechazadas
+                    if (hideApplied && (st === 'applied' || st === 'interview' || st === 'rejected_ats' || st === 'rejected_interview')) {
                         return false;
                     }
 
                     if (currentFilter === 'saved') {
-                        if (st !== 'saved' && st !== 'applied' && st !== 'interview') return false;
+                        if (st === 'new') return false;
+                    } else if (currentFilter === 'latam_usd') {
+                        if (job.latam_tier !== 'explicit_latam_usd') return false;
                     } else if (currentFilter !== 'all') {
                         if (job.archetype !== currentFilter) return false;
                     }
@@ -784,20 +787,31 @@
                     const nodesHtml = (job.matched_projects || []).map(pid => projNodeNames[pid] || pid).join(' • ');
                     const fresh = getFreshnessInfo(job);
 
+                    const tierLabels = {
+                        'explicit_latam_usd': '🌎 LATAM / USD',
+                        'mexico_bilingual': '🇲🇽 MX Bilingüe',
+                        'global_remote': '🌐 Global Remote'
+                    };
+                    const tierBadge = tierLabels[job.latam_tier] || '🌐 Remote';
+                    const recruiterUrl = job.recruiter_search_url || `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent('"' + job.company + '" (recruiter OR "talent acquisition" OR "hiring manager")')}`;
+
                     const card = document.createElement('article');
                     card.className = 'job-radar-card';
                     card.innerHTML = `
                         <div>
                             <div class="job-card-top">
                                 <div class="job-card-badges-left">
-                                    <span class="job-score-badge ${job.score >= 85 ? 'high-match' : ''}">${job.score}% MATCH</span>
+                                    <span class="job-score-badge ${job.score >= 82 ? 'high-match' : ''}">${job.score}% MATCH</span>
                                     <span class="job-freshness-badge ${fresh.badgeClass}" title="Fecha de publicación: ${job.published_at || 'Reciente'}">${fresh.label}</span>
+                                    <span class="job-freshness-badge" title="Elegibilidad geográfica LATAM">${tierBadge}</span>
                                 </div>
                                 <select class="job-status-select" data-job-id="${job.job_id}" aria-label="Estado de postulación">
                                     <option value="new" ${st === 'new' ? 'selected' : ''}>🟢 Nueva</option>
                                     <option value="saved" ${st === 'saved' ? 'selected' : ''}>⭐ Guardada</option>
                                     <option value="applied" ${st === 'applied' ? 'selected' : ''}>📨 Postulado</option>
                                     <option value="interview" ${st === 'interview' ? 'selected' : ''}>🎯 Entrevista</option>
+                                    <option value="rejected_ats" ${st === 'rejected_ats' ? 'selected' : ''}>❌ Rechazo ATS (&lt;48h)</option>
+                                    <option value="rejected_interview" ${st === 'rejected_interview' ? 'selected' : ''}>❌ Rechazo Proceso</option>
                                 </select>
                             </div>
                             <div style="margin-top: 14px;">
@@ -831,8 +845,10 @@
 
                         <div class="job-actions-row">
                             <a href="${job.url}" target="_blank" rel="noopener" class="job-btn primary apply-link-btn" data-job-id="${job.job_id}">Postular ↗</a>
-                            <a href="${cvUrl}" download="${cvUrl.split('/').pop()}" class="job-btn cv-download-btn" data-cv-url="${cvUrl}" data-cv-filename="${cvUrl.split('/').pop()}">📄 CV ATS Adaptado</a>
-                            <button type="button" class="job-btn copy-pitch-btn" data-pitch="${encodeURIComponent(job.pitch_en || '')}">📋 Copiar Pitch</button>
+                            <a href="${cvUrl}" download="${cvUrl.split('/').pop()}" class="job-btn cv-download-btn" data-cv-url="${cvUrl}" data-cv-filename="${cvUrl.split('/').pop()}">📄 CV ATS</a>
+                            <a href="${recruiterUrl}" target="_blank" rel="noopener" class="job-btn" title="Buscar Recruiters y Hiring Managers en LinkedIn">🔎 Recruiter ↗</a>
+                            <button type="button" class="job-btn copy-pitch-btn" data-pitch="${encodeURIComponent(job.outreach_linkedin_en || job.pitch_en || '')}">💬 DM LinkedIn</button>
+                            <button type="button" class="job-btn copy-email-btn" data-email="${encodeURIComponent(job.outreach_email_en || job.pitch_en || '')}">✉️ Email Frío</button>
                         </div>
                     `;
                     container.appendChild(card);
@@ -891,7 +907,14 @@
                 container.querySelectorAll('.copy-pitch-btn').forEach(b => {
                     b.addEventListener('click', function() {
                         const pitch = decodeURIComponent(this.getAttribute('data-pitch') || '');
-                        copyTextReliable(pitch, this, '✓ Pitch en inglés copiado');
+                        copyTextReliable(pitch, this, '✓ DM de LinkedIn copiado (<300 chars)');
+                    });
+                });
+
+                container.querySelectorAll('.copy-email-btn').forEach(b => {
+                    b.addEventListener('click', function() {
+                        const emailBody = decodeURIComponent(this.getAttribute('data-email') || '');
+                        copyTextReliable(emailBody, this, '✓ Email frío en inglés copiado');
                     });
                 });
 
