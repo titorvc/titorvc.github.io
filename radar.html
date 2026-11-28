@@ -18,136 +18,544 @@
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
 
     <style>
-        .radar-standalone-header {
-            padding: 140px 8% 60px;
-            max-width: 1200px;
-            margin: 0 auto;
-            text-align: center;
+        /* Editorial Minimalist Executive Theme — Scoped to Radar */
+        body.radar-minimal {
+            --r-bg: #fafafa;
+            --r-surface: #ffffff;
+            --r-subtle: #f4f4f5;
+            --r-border: #e4e4e7;
+            --r-border-strong: #d4d4d8;
+            --r-ink: #09090b;
+            --r-muted: #52525b;
+            --r-faint: #71717a;
+            --r-accent: #18181b;
+            --r-accent-inv: #ffffff;
+            background-color: var(--r-bg);
+            color: var(--r-ink);
+        }
+        [data-theme="dark"] body.radar-minimal {
+            --r-bg: #09090b;
+            --r-surface: #111113;
+            --r-subtle: #18181b;
+            --r-border: #27272a;
+            --r-border-strong: #3f3f46;
+            --r-ink: #fafafa;
+            --r-muted: #a1a1aa;
+            --r-faint: #71717a;
+            --r-accent: #fafafa;
+            --r-accent-inv: #09090b;
+        }
+        body.radar-minimal .navbar {
+            background: color-mix(in srgb, var(--r-bg) 88%, transparent);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--r-border);
+            padding: 14px 5%;
         }
         .radar-standalone-nav {
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 12px;
+        }
+        .nav-back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.86rem;
+            font-weight: 500;
+            color: var(--r-muted);
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: 1px solid var(--r-border);
+            background: var(--r-surface);
+            transition: border-color 0.15s ease, color 0.15s ease;
+        }
+        .nav-back-link:hover {
+            color: var(--r-ink);
+            border-color: var(--r-border-strong);
         }
         .live-status-pill {
             display: inline-flex;
             align-items: center;
             gap: 8px;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.78rem;
-            padding: 6px 14px;
-            border-radius: 30px;
-            background-color: var(--surface-color);
-            border: 1px solid var(--border-color);
-            color: var(--text-primary);
+            font-size: 0.74rem;
+            letter-spacing: 0.02em;
+            padding: 5px 11px;
+            border-radius: 6px;
+            background: var(--r-surface);
+            border: 1px solid var(--r-border);
+            color: var(--r-muted);
         }
         .live-pulse-dot {
-            width: 8px;
-            height: 8px;
+            width: 6px;
+            height: 6px;
             border-radius: 50%;
-            background-color: #10b981;
-            box-shadow: 0 0 10px #10b981;
-            animation: radarPulse 2s infinite ease-in-out;
+            background-color: #16a34a;
         }
-        @keyframes radarPulse {
-            0% { transform: scale(0.95); opacity: 0.8; }
-            50% { transform: scale(1.3); opacity: 1; }
-            100% { transform: scale(0.95); opacity: 0.8; }
+        .radar-standalone-header {
+            padding: 104px 5% 28px;
+            max-width: 1180px;
+            margin: 0 auto;
+            text-align: left;
+            border-bottom: 1px solid var(--r-border);
+        }
+        .radar-kicker {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--r-faint);
+            margin-bottom: 10px;
+        }
+        .radar-standalone-header h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.75rem, 3vw, 2.35rem);
+            font-weight: 600;
+            letter-spacing: -0.025em;
+            color: var(--r-ink);
+            margin: 0 0 8px 0;
+        }
+        .radar-standalone-header p {
+            font-size: 0.95rem;
+            color: var(--r-muted);
+            max-width: 680px;
+            margin: 0;
+            line-height: 1.55;
         }
         .radar-page-wrap {
-            padding: 0 4% 100px;
-        }
-        .radar-page-wrap .radar-section {
+            max-width: 1180px;
             margin: 0 auto;
-            padding: 60px 5%;
-            border-radius: 48px;
+            padding: 24px 5% 80px;
         }
-        .nav-back-link {
+        body.radar-minimal .radar-section {
+            margin: 0;
+            padding: 0;
+            border-radius: 0;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+        }
+        /* KPI Strip */
+        body.radar-minimal .radar-telemetry-bar {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        body.radar-minimal .telemetry-pill {
+            background: var(--r-surface);
+            border: 1px solid var(--r-border);
+            border-radius: 8px;
+            padding: 14px 16px;
+            box-shadow: none;
+            transition: border-color 0.15s ease;
+        }
+        body.radar-minimal .telemetry-pill:hover {
+            transform: none;
+            border-color: var(--r-border-strong);
+        }
+        body.radar-minimal .telemetry-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--r-faint);
+            margin-bottom: 4px;
+        }
+        body.radar-minimal .telemetry-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.45rem;
+            font-weight: 600;
+            color: var(--r-ink);
+            line-height: 1.2;
+        }
+        body.radar-minimal .telemetry-sub {
+            font-size: 0.76rem;
+            color: var(--r-muted);
+            margin-top: 3px;
+        }
+        /* Collapsible Utility Drawers (Resumes + Quick Copy) */
+        .radar-drawer {
+            background: var(--r-surface);
+            border: 1px solid var(--r-border);
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+        .radar-drawer summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 0.86rem;
+            font-weight: 500;
+            color: var(--r-ink);
+        }
+        .radar-drawer summary::-webkit-details-marker { display: none; }
+        .radar-drawer-meta {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--r-faint);
+        }
+        .radar-drawer-body {
+            padding: 0 16px 14px;
+            border-top: 1px solid var(--r-border);
+            padding-top: 12px;
+        }
+        body.radar-minimal .archetype-pills,
+        body.radar-minimal .quick-copy-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 0;
+        }
+        body.radar-minimal .archetype-dl-btn,
+        body.radar-minimal .quick-copy-pill {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: 1px solid var(--r-border);
+            background: var(--r-subtle);
+            color: var(--r-ink);
+            text-decoration: none;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+        body.radar-minimal .archetype-dl-btn:hover,
+        body.radar-minimal .quick-copy-pill:hover {
+            border-color: var(--r-ink);
+            background: var(--r-surface);
+            transform: none;
+        }
+        /* Controls */
+        body.radar-minimal .radar-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 20px 0 12px;
+        }
+        body.radar-minimal .radar-search-input {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--r-border);
+            background: var(--r-surface);
+            color: var(--r-ink);
+            font-size: 0.9rem;
+            box-shadow: none;
+        }
+        body.radar-minimal .radar-search-input:focus {
+            outline: none;
+            border-color: var(--r-ink);
+        }
+        body.radar-minimal .radar-filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        body.radar-minimal .radar-filter-btn {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: 1px solid var(--r-border);
+            background: var(--r-surface);
+            color: var(--r-muted);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        body.radar-minimal .radar-filter-btn:hover {
+            color: var(--r-ink);
+            border-color: var(--r-border-strong);
+        }
+        body.radar-minimal .radar-filter-btn.active {
+            background: var(--r-accent);
+            color: var(--r-accent-inv);
+            border-color: var(--r-accent);
+        }
+        body.radar-minimal .radar-sub-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--r-border);
+            background: var(--r-surface);
+            margin-bottom: 20px;
+            font-size: 0.82rem;
+            color: var(--r-muted);
+        }
+        body.radar-minimal .radar-recency-select {
+            padding: 5px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--r-border);
+            background: var(--r-subtle);
+            color: var(--r-ink);
+            font-size: 0.8rem;
+        }
+        body.radar-minimal .radar-timer-pill {
+            background: transparent;
+            border: none;
+            padding: 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--r-faint);
             display: inline-flex;
             align-items: center;
             gap: 8px;
+        }
+        body.radar-minimal .radar-timer-refresh-btn {
             font-family: 'Outfit', sans-serif;
-            font-size: 0.92rem;
+            font-size: 0.78rem;
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--r-border);
+            background: var(--r-subtle);
+            color: var(--r-ink);
+            cursor: pointer;
+        }
+        body.radar-minimal .radar-timer-refresh-btn:hover {
+            border-color: var(--r-ink);
+        }
+        /* Minimalist Job Grid & Cards */
+        body.radar-minimal .radar-jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+        body.radar-minimal .job-radar-card {
+            background: var(--r-surface);
+            border: 1px solid var(--r-border);
+            border-radius: 10px;
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            box-shadow: none;
+            transition: border-color 0.15s ease;
+        }
+        body.radar-minimal .job-radar-card:hover {
+            transform: none;
+            border-color: var(--r-border-strong);
+            box-shadow: none;
+        }
+        body.radar-minimal .job-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        body.radar-minimal .job-card-badges-left {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        body.radar-minimal .job-score-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background: var(--r-subtle);
+            color: var(--r-ink);
+            border: 1px solid var(--r-border);
+        }
+        body.radar-minimal .job-score-badge.high-match {
+            background: var(--r-accent);
+            color: var(--r-accent-inv);
+            border-color: var(--r-accent);
+        }
+        body.radar-minimal .job-freshness-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            padding: 3px 7px;
+            border-radius: 4px;
+            background: transparent;
+            color: var(--r-muted);
+            border: 1px solid var(--r-border);
+        }
+        body.radar-minimal .job-status-select {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.76rem;
+            padding: 4px 8px;
+            border-radius: 6px;
+            border: 1px solid var(--r-border);
+            background: var(--r-subtle);
+            color: var(--r-ink);
+            cursor: pointer;
+        }
+        body.radar-minimal .job-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            line-height: 1.3;
+            color: var(--r-ink);
+            margin: 6px 0 4px;
+        }
+        body.radar-minimal .job-company-meta {
+            font-size: 0.82rem;
+            color: var(--r-muted);
+            margin: 0;
+            line-height: 1.45;
+        }
+        body.radar-minimal .job-salary-inline {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 10px;
+            border-radius: 6px;
+            background: var(--r-subtle);
+            border: 1px solid var(--r-border);
+        }
+        body.radar-minimal .job-salary-amount {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
             font-weight: 500;
-            color: var(--text-primary);
+            color: var(--r-ink);
+            margin: 0;
+        }
+        body.radar-minimal .job-salary-copy-btn {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 4px;
+            border: 1px solid var(--r-border-strong);
+            background: var(--r-surface);
+            color: var(--r-muted);
+            cursor: pointer;
+        }
+        body.radar-minimal .job-salary-copy-btn:hover {
+            color: var(--r-ink);
+            border-color: var(--r-ink);
+        }
+        body.radar-minimal .job-skills-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        body.radar-minimal .job-skill-chip {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            padding: 2px 7px;
+            border-radius: 4px;
+            background: transparent;
+            border: 1px solid var(--r-border);
+            color: var(--r-muted);
+        }
+        body.radar-minimal .job-actions-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding-top: 10px;
+            border-top: 1px solid var(--r-border);
+        }
+        body.radar-minimal .job-btn {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 500;
+            padding: 7px 11px;
+            border-radius: 6px;
+            border: 1px solid var(--r-border);
+            background: var(--r-surface);
+            color: var(--r-ink);
             text-decoration: none;
-            padding: 8px 18px;
-            border-radius: 30px;
-            background-color: var(--surface-color);
-            border: 1px solid var(--border-color);
-            transition: all 0.25s ease;
+            cursor: pointer;
+            flex: 0 1 auto;
+            min-height: 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.15s ease, background 0.15s ease;
         }
-        .nav-back-link:hover {
-            transform: translateX(-3px);
-            border-color: var(--text-primary);
+        body.radar-minimal .job-btn:hover {
+            border-color: var(--r-ink);
+            background: var(--r-subtle);
+            transform: none;
         }
-        @media (max-width: 768px) {
-            .navbar {
-                padding: 14px 4%;
+        body.radar-minimal .job-btn.primary {
+            background: var(--r-accent);
+            color: var(--r-accent-inv);
+            border-color: var(--r-accent);
+        }
+        body.radar-minimal .job-btn.primary:hover {
+            opacity: 0.88;
+            background: var(--r-accent);
+        }
+        body.radar-minimal .footer {
+            border-top: 1px solid var(--r-border);
+            background: transparent;
+            padding: 32px 5%;
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--r-faint);
+        }
+        @media (max-width: 900px) {
+            body.radar-minimal .radar-telemetry-bar {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
-            .live-status-pill,
-            .brand-name {
+            body.radar-minimal .radar-jobs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 640px) {
+            .live-status-pill, .brand-name, .nav-github-btn {
                 display: none !important;
-            }
-            .nav-back-link {
-                padding: 7px 12px;
-                font-size: 0.84rem;
-            }
-            .radar-standalone-nav {
-                gap: 10px;
             }
             .radar-standalone-header {
-                padding: 96px 5% 28px;
-            }
-            .radar-standalone-header .section-subtitle {
-                font-size: 0.96rem;
-                line-height: 1.55;
+                padding: 84px 4% 20px;
             }
             .radar-page-wrap {
-                padding: 0 3% 60px;
-                overflow-x: hidden;
+                padding: 16px 4% 60px;
             }
-            .radar-page-wrap .radar-section {
-                border-radius: 26px;
-                padding: 24px 14px;
-            }
-        }
-        @media (max-width: 480px) {
-            .nav-github-btn {
-                display: none !important;
+            body.radar-minimal .job-btn {
+                min-height: 40px;
+                flex: 1 1 auto;
             }
         }
     </style>
 </head>
-<body>
-    <!-- Barra de Navegación Standalone -->
+<body class="radar-minimal">
+    <!-- Barra de Navegación Minimalista -->
     <nav class="navbar">
-        <div style="display: flex; align-items: center; gap: 14px;">
-            <a href="index.html" class="nav-back-link" title="Regresar al inicio">
+        <div style="display: flex; align-items: center; gap: 12px;">
+            <a href="index.html" class="nav-back-link" title="Regresar al portafolio">
                 <span>←</span>
                 <span>Portafolio</span>
             </a>
-            <a href="index.html" class="brand-logo" style="margin-left: 6px;">
+            <a href="index.html" class="brand-logo" style="margin-left: 4px;">
                 <div class="brand-icon">
                     <span>TR</span>
                     <span>VC</span>
                 </div>
-                <span class="brand-name">Roberto Vargas.</span>
+                <span class="brand-name">Roberto Vargas</span>
             </a>
         </div>
 
         <div class="radar-standalone-nav">
-            <div class="live-status-pill" title="Escaneo y evaluación autónoma activa">
+            <div class="live-status-pill" title="Escaneo autónomo activo">
                 <span class="live-pulse-dot"></span>
-                <span id="nav-sources-text">DAEMON ACTIVO • 93 FUENTES</span>
+                <span id="nav-sources-text">ACTIVE · 117 SOURCES</span>
             </div>
 
-            <!-- Botón de Modo Oscuro / Claro -->
             <button id="theme-toggle" class="theme-toggle" aria-label="Cambiar tema">
-                <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                 </svg>
-                <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
                     <circle cx="12" cy="12" r="5"></circle>
                     <line x1="12" y1="1" x2="12" y2="3"></line>
                     <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -160,151 +568,129 @@
                 </svg>
             </button>
 
-            <a href="https://github.com/titorvc" target="_blank" rel="noopener" class="btn-primary nav-github-btn" style="padding: 9px 18px; font-size: 0.88rem;">
+            <a href="https://github.com/titorvc" target="_blank" rel="noopener" class="nav-back-link nav-github-btn">
                 GitHub ↗
             </a>
         </div>
     </nav>
 
-    <!-- Encabezado Principal de la Herramienta -->
+    <!-- Encabezado Ejecutivo -->
     <header class="radar-standalone-header">
-        <span class="badge" style="margin-bottom: 16px;">AUTONOMOUS AI AGENT • OBSIDIAN GRAPH PIPELINE</span>
-        <h1 class="section-title" style="font-size: clamp(2.2rem, 5vw, 3.8rem); margin-bottom: 16px;">
-            Career &amp; Opportunity Radar
-        </h1>
-        <p class="section-subtitle" style="max-width: 820px; margin: 0 auto;">
-            Motor autónomo de inteligencia de empleo que escanea <strong>93 fuentes globales y tableros ATS</strong> (Ashby, Lever, Greenhouse, RemoteOK, Remotive). Optimizado para consultar y postular desde el celular con CVs ATS en 1 toque.
+        <span class="radar-kicker">Opportunity Radar · LATAM &amp; Global Remote</span>
+        <h1>Career &amp; Opportunity Radar</h1>
+        <p>
+            Monitoreo automatizado de vacantes remotas elegibles desde México y LATAM, con filtrado geográfico estricto, CVs ATS en 1 clic y outreach directo.
         </p>
     </header>
 
-    <!-- Contenedor del Radar Interactivo -->
+    <!-- Contenedor Principal -->
     <main class="radar-page-wrap">
         <section id="career-radar" class="radar-section">
-            <!-- Telemetría en Tiempo Real -->
+            <!-- KPIs Minimalistas -->
             <div class="radar-telemetry-bar">
                 <div class="telemetry-pill">
-                    <span class="telemetry-label">Fuentes Monitoreadas</span>
-                    <span class="telemetry-value" id="stat-sources">55</span>
-                    <span class="telemetry-sub">Ashby, Lever, Greenhouse, RSS &amp; APIs</span>
+                    <span class="telemetry-label">Fuentes</span>
+                    <span class="telemetry-value" id="stat-sources">117</span>
+                    <span class="telemetry-sub">Greenhouse, Ashby, RSS &amp; APIs</span>
                 </div>
                 <div class="telemetry-pill">
-                    <span class="telemetry-label">Vacantes Compatibles</span>
-                    <span class="telemetry-value" id="stat-total-matches">1,426</span>
-                    <span class="telemetry-sub">Filtradas por Stack &amp; Remoto</span>
+                    <span class="telemetry-label">Vacantes Elegibles</span>
+                    <span class="telemetry-value" id="stat-total-matches">131</span>
+                    <span class="telemetry-sub">Verificadas LATAM / Remoto</span>
                 </div>
                 <div class="telemetry-pill">
-                    <span class="telemetry-label">Top Matches (&ge;85%)</span>
-                    <span class="telemetry-value" id="stat-high-matches">269</span>
-                    <span class="telemetry-sub">Prioridad Alta para Postulación</span>
+                    <span class="telemetry-label">Prioridad Alta</span>
+                    <span class="telemetry-value" id="stat-high-matches">—</span>
+                    <span class="telemetry-sub">Match calibrado &ge; 80%</span>
                 </div>
                 <div class="telemetry-pill">
-                    <span class="telemetry-label">Nodos en Obsidian</span>
+                    <span class="telemetry-label">Grafo de Perfil</span>
                     <span class="telemetry-value" id="stat-obsidian-nodes">9 Proyectos</span>
-                    <span class="telemetry-sub" id="stat-last-sync">Sincronizado automáticamente</span>
+                    <span class="telemetry-sub" id="stat-last-sync">Sincronizado</span>
                 </div>
             </div>
 
-            <!-- Descarga Rápida de CVs Adaptados por Arquetipo -->
-            <div class="archetype-bar">
-                <div class="archetype-bar-header">
-                    <h3>📄 CVs ATS Dinámicos por Arquetipo (Generados desde Obsidian)</h3>
-                    <span>1 Página • Minimalismo Editorial 2027 • Tipografía Serif Ligera y Aireada en Blanco y Negro</span>
-                </div>
-                <div class="archetype-pills">
-                    <a href="assets/cvs/Roberto_Vargas_CV_ai_ml_engineer.pdf" download="Roberto_Vargas_CV_ai_ml_engineer.pdf" class="archetype-dl-btn cv-download-btn">
-                        ⚡ AI / ML &amp; LLM Engineer (PDF)
-                    </a>
-                    <a href="assets/cvs/Roberto_Vargas_CV_data_engineer.pdf" download="Roberto_Vargas_CV_data_engineer.pdf" class="archetype-dl-btn cv-download-btn">
-                        🗄️ Data &amp; ETL Engineer (PDF)
-                    </a>
-                    <a href="assets/cvs/Roberto_Vargas_CV_python_backend_automation.pdf" download="Roberto_Vargas_CV_python_backend_automation.pdf" class="archetype-dl-btn cv-download-btn">
-                        🐍 Python Backend &amp; Automation (PDF)
-                    </a>
-                    <a href="assets/cvs/Roberto_Vargas_CV_data_analyst_bi.pdf" download="Roberto_Vargas_CV_data_analyst_bi.pdf" class="archetype-dl-btn cv-download-btn">
-                        📊 Data Analyst &amp; BI (PDF)
-                    </a>
-                    <a href="assets/cvs/Roberto_Vargas_CV_music_audio_tech.pdf" download="Roberto_Vargas_CV_music_audio_tech.pdf" class="archetype-dl-btn cv-download-btn">
-                        🎧 Music, Audio &amp; Media Tech (PDF)
-                    </a>
-                </div>
-            </div>
-
-            <!-- Kit Rápido de Postulación Móvil (Copiar Datos ATS en 1 Toque) -->
-            <details class="mobile-apply-kit" id="mobile-apply-kit">
+            <!-- CVs Maestros (Colapsable para priorizar vacantes) -->
+            <details class="radar-drawer">
                 <summary>
-                    <span>📱 Kit Rápido de Postulación (Copiar en 1 toque)</span>
-                    <span class="mobile-apply-kit-sub">Email • Tel • LinkedIn • GitHub • Sync ▾</span>
+                    <span>CVs ATS por Arquetipo (PDF · 1 página)</span>
+                    <span class="radar-drawer-meta">5 versiones · Ver ▾</span>
                 </summary>
-                <div class="quick-copy-grid">
-                    <button type="button" class="quick-copy-pill" data-copy="roberto.vargas99@outlook.com">📧 Email</button>
-                    <button type="button" class="quick-copy-pill" data-copy="+52 999 640 5649">📱 Teléfono</button>
-                    <button type="button" class="quick-copy-pill" data-copy="https://linkedin.com/in/titorvc">💼 LinkedIn</button>
-                    <button type="button" class="quick-copy-pill" data-copy="https://github.com/titorvc">🐙 GitHub</button>
-                    <button type="button" class="quick-copy-pill" data-copy="https://titorvc.github.io">🌐 Portafolio</button>
-                    <button type="button" class="quick-copy-pill" data-copy="Mérida, Yucatán, Mexico">📍 Ubicación</button>
-                    <button type="button" class="quick-copy-pill" data-copy="Mexico (UTC-6) — Remote International Contractor">🌎 Remoto / TZ</button>
-                    <button type="button" class="quick-copy-pill sync-pill" id="btn-export-status">📤 Copiar Postulaciones</button>
-                    <button type="button" class="quick-copy-pill sync-pill" id="btn-import-status">📥 Importar Postulaciones</button>
+                <div class="radar-drawer-body">
+                    <div class="archetype-pills">
+                        <a href="assets/cvs/Roberto_Vargas_CV_ai_ml_engineer.pdf" download="Roberto_Vargas_CV_ai_ml_engineer.pdf" class="archetype-dl-btn cv-download-btn">AI / ML Engineer</a>
+                        <a href="assets/cvs/Roberto_Vargas_CV_data_engineer.pdf" download="Roberto_Vargas_CV_data_engineer.pdf" class="archetype-dl-btn cv-download-btn">Data Engineer</a>
+                        <a href="assets/cvs/Roberto_Vargas_CV_python_backend_automation.pdf" download="Roberto_Vargas_CV_python_backend_automation.pdf" class="archetype-dl-btn cv-download-btn">Python Backend</a>
+                        <a href="assets/cvs/Roberto_Vargas_CV_data_analyst_bi.pdf" download="Roberto_Vargas_CV_data_analyst_bi.pdf" class="archetype-dl-btn cv-download-btn">Data Analyst / BI</a>
+                        <a href="assets/cvs/Roberto_Vargas_CV_music_audio_tech.pdf" download="Roberto_Vargas_CV_music_audio_tech.pdf" class="archetype-dl-btn cv-download-btn">Music &amp; Audio Tech</a>
+                    </div>
                 </div>
             </details>
 
-            <!-- Controles de Búsqueda y Filtros Interactivos -->
+            <!-- Kit Rápido de Postulación -->
+            <details class="radar-drawer" id="mobile-apply-kit">
+                <summary>
+                    <span>Kit Rápido de Postulación &amp; Sincronización</span>
+                    <span class="radar-drawer-meta">Email · Links · Exportar CRM ▾</span>
+                </summary>
+                <div class="radar-drawer-body">
+                    <div class="quick-copy-grid">
+                        <button type="button" class="quick-copy-pill" data-copy="roberto.vargas99@outlook.com">Email</button>
+                        <button type="button" class="quick-copy-pill" data-copy="+52 999 640 5649">Teléfono</button>
+                        <button type="button" class="quick-copy-pill" data-copy="https://linkedin.com/in/titorvc">LinkedIn</button>
+                        <button type="button" class="quick-copy-pill" data-copy="https://github.com/titorvc">GitHub</button>
+                        <button type="button" class="quick-copy-pill" data-copy="https://titorvc.github.io">Portafolio</button>
+                        <button type="button" class="quick-copy-pill" data-copy="Mérida, Yucatán, Mexico">Ubicación</button>
+                        <button type="button" class="quick-copy-pill" data-copy="Mexico (UTC-6) — Remote International Contractor">Zona Horaria</button>
+                        <button type="button" class="quick-copy-pill sync-pill" id="btn-export-status">Exportar CRM (JSON)</button>
+                        <button type="button" class="quick-copy-pill sync-pill" id="btn-import-status">Importar CRM</button>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Controles de Búsqueda y Filtros -->
             <div class="radar-controls">
-                <input type="text" id="radar-search" class="radar-search-input" placeholder="Buscar por puesto, empresa o habilidad (ej. Python, RAG, Airflow, Perplexity, ElevenLabs, Remoto)..." />
+                <input type="text" id="radar-search" class="radar-search-input" placeholder="Filtrar por puesto, empresa, fuente o tecnología (Python, SQL, PostHog, Twilio, Canonical)..." />
                 <div class="radar-filter-group" id="radar-filters">
-                    <button class="radar-filter-btn active" data-filter="all">Todas (Top)</button>
-                    <button class="radar-filter-btn" data-filter="latam_usd">🌎 LATAM / USD</button>
+                    <button class="radar-filter-btn active" data-filter="all">Todas</button>
+                    <button class="radar-filter-btn" data-filter="latam_usd">LATAM / USD</button>
                     <button class="radar-filter-btn" data-filter="ai_ml_engineer">AI &amp; ML</button>
                     <button class="radar-filter-btn" data-filter="data_engineer">Data Eng</button>
                     <button class="radar-filter-btn" data-filter="python_backend_automation">Python / Backend</button>
                     <button class="radar-filter-btn" data-filter="data_analyst_bi">Analytics / BI</button>
                     <button class="radar-filter-btn" data-filter="music_audio_tech">Music / Audio</button>
-                    <button class="radar-filter-btn" data-filter="saved">⭐ Guardadas / CRM</button>
+                    <button class="radar-filter-btn" data-filter="saved">Seguimiento CRM</button>
                 </div>
             </div>
 
-            <!-- Controles Secundarios: Checkbox Postuladas, Filtro de Antigüedad & Timer Autónomo Diario -->
+            <!-- Controles Secundarios -->
             <div class="radar-sub-controls">
                 <div class="radar-sub-left">
                     <label class="radar-checkbox-label" for="radar-hide-applied">
                         <input type="checkbox" id="radar-hide-applied" />
-                        <span>Ocultar vacantes a las que ya apliqué</span>
+                        <span>Ocultar postuladas y rechazadas</span>
                     </label>
                     <select id="radar-recency-filter" class="radar-recency-select" aria-label="Filtrar por antigüedad">
-                        <option value="21" selected>⚡ Recientes (&le; 21 días • Prioridad Frescura)</option>
-                        <option value="7">🔥 Últimos 7 días (Esta semana)</option>
-                        <option value="3">🚀 Últimas 72 horas (Ultra recientes)</option>
+                        <option value="21" selected>Últimos 21 días</option>
+                        <option value="7">Últimos 7 días</option>
+                        <option value="3">Últimas 72 horas</option>
                     </select>
                 </div>
                 <div class="radar-timer-pill">
-                    <span class="radar-timer-dot" title="Daemon Activo"></span>
-                    <span>Búsqueda diaria activa: <strong id="radar-countdown-timer">24:00:00</strong></span>
-                    <button type="button" id="radar-force-sync-btn" class="radar-timer-refresh-btn" title="Buscar nuevas vacantes ahora">
-                        🔄 Sincronizar
+                    <span>Próxima sync: <strong id="radar-countdown-timer">24:00:00</strong></span>
+                    <button type="button" id="radar-force-sync-btn" class="radar-timer-refresh-btn" title="Recargar feed ahora">
+                        Actualizar
                     </button>
                 </div>
             </div>
 
-            <!-- Grid Dinámico de Vacantes -->
-            <div class="radar-jobs-grid" id="radar-jobs-container">
-                <!-- Renderizado dinámicamente por jobs_feed.js -->
-            </div>
+            <!-- Grid de Vacantes -->
+            <div class="radar-jobs-grid" id="radar-jobs-container"></div>
 
-            <div style="text-align: center; margin-top: 48px;">
-                <button id="radar-load-more" class="btn-secondary" style="cursor: pointer; padding: 14px 32px; border-radius: 40px;">
-                    Mostrar más vacantes compatibles
+            <div style="text-align: center; margin-top: 32px;">
+                <button id="radar-load-more" class="nav-back-link" style="cursor: pointer; padding: 10px 24px;">
+                    Cargar más vacantes
                 </button>
-            </div>
-
-            <!-- Tarjeta de Identidad Personal: Beyond Engineering (Live DJ) -->
-            <div class="dj-spotlight-card">
-                <div class="project-header-top" style="margin-bottom: 8px;">
-                    <span class="badge">BEYOND ENGINEERING • CREATIVE &amp; LIVE AUDIO</span>
-                </div>
-                <h3>🎧 Live DJ &amp; Linux Low-Latency Audio</h3>
-                <p>
-                    Además de construir pipelines de datos y agentes de IA, soy <strong>DJ en activo</strong>. Opero mi propio entorno de mezcla en vivo sobre <strong>Fedora Linux + PipeWire</strong> con hardware <strong>Pioneer DDJ-FLX4</strong> y <strong>Mixxx</strong>, automatizando la migración y curaduría de bibliotecas <code>rekordbox.xml</code> (Hot Cues, Beatgrids y mezcla armónica Camelot) hacia sistemas de código abierto. Esta combinación de ingeniería rigurosa y sensibilidad musical se integra automáticamente en mi perfil cuando postulo a empresas creativas, de audio o entretenimiento.
-                </p>
             </div>
         </section>
     </main>
@@ -384,10 +770,10 @@
             const elNodes = document.getElementById('stat-obsidian-nodes');
             const elSync = document.getElementById('stat-last-sync');
 
-            if (elSources) elSources.textContent = feed.total_scanned_sources || 93;
-            if (elNavSources) elNavSources.textContent = `DAEMON ACTIVO • ${feed.total_scanned_sources || 93} FUENTES`;
+            if (elSources) elSources.textContent = feed.total_scanned_sources || 117;
+            if (elNavSources) elNavSources.textContent = `ACTIVE · ${feed.total_scanned_sources || 117} SOURCES`;
             if (elTotal) elTotal.textContent = feed.total_active_matches ? feed.total_active_matches.toLocaleString() : feed.jobs.length;
-            if (elHigh) elHigh.textContent = feed.high_priority_matches || feed.jobs.filter(j => j.score >= 85).length;
+            if (elHigh) elHigh.textContent = feed.jobs.filter(j => j.score >= 80).length;
             if (elNodes && feed.knowledge_graph_summary) {
                 elNodes.textContent = (feed.knowledge_graph_summary.total_projects || 9) + ' Proyectos';
             }
@@ -527,7 +913,7 @@
 
             function getFreshnessInfo(job) {
                 const age = computeJobAgeDays(job);
-                const label = job.freshness_label || (age <= 0 ? '🔥 Publicada hoy' : age === 1 ? '🔥 Ayer (hace 1 día)' : age <= 3 ? `⚡ Hace ${age} días` : age <= 7 ? `🟢 Hace ${age} días` : `📅 Hace ${age} días`);
+                const label = age <= 0 ? 'Hoy' : age === 1 ? 'Ayer' : `Hace ${age}d`;
                 const badgeClass = age <= 3 ? 'fresh-hot' : age <= 7 ? 'fresh-week' : '';
                 return { age, label, badgeClass };
             }
@@ -788,12 +1174,13 @@
                     const fresh = getFreshnessInfo(job);
 
                     const tierLabels = {
-                        'explicit_latam_usd': '🌎 LATAM / USD',
-                        'mexico_bilingual': '🇲🇽 MX Bilingüe',
-                        'global_remote': '🌐 Global Remote'
+                        'explicit_latam_usd': 'LATAM / USD',
+                        'mexico_bilingual': 'MX Bilingüe',
+                        'global_remote': 'Global Remote'
                     };
-                    const tierBadge = tierLabels[job.latam_tier] || '🌐 Remote';
+                    const tierBadge = tierLabels[job.latam_tier] || 'Remote';
                     const recruiterUrl = job.recruiter_search_url || `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent('"' + job.company + '" (recruiter OR "talent acquisition" OR "hiring manager")')}`;
+                    const shortLocation = (job.location || 'Remote').length > 48 ? (job.location || 'Remote').slice(0, 48) + '…' : (job.location || 'Remote');
 
                     const card = document.createElement('article');
                     card.className = 'job-radar-card';
@@ -801,54 +1188,38 @@
                         <div>
                             <div class="job-card-top">
                                 <div class="job-card-badges-left">
-                                    <span class="job-score-badge ${job.score >= 82 ? 'high-match' : ''}">${job.score}% MATCH</span>
-                                    <span class="job-freshness-badge ${fresh.badgeClass}" title="Fecha de publicación: ${job.published_at || 'Reciente'}">${fresh.label}</span>
-                                    <span class="job-freshness-badge" title="Elegibilidad geográfica LATAM">${tierBadge}</span>
+                                    <span class="job-score-badge ${job.score >= 80 ? 'high-match' : ''}">${job.score}%</span>
+                                    <span class="job-freshness-badge" title="Elegibilidad geográfica">${tierBadge}</span>
+                                    <span class="job-freshness-badge ${fresh.badgeClass}" title="Publicada: ${job.published_at || ''}">${fresh.label}</span>
                                 </div>
                                 <select class="job-status-select" data-job-id="${job.job_id}" aria-label="Estado de postulación">
-                                    <option value="new" ${st === 'new' ? 'selected' : ''}>🟢 Nueva</option>
-                                    <option value="saved" ${st === 'saved' ? 'selected' : ''}>⭐ Guardada</option>
-                                    <option value="applied" ${st === 'applied' ? 'selected' : ''}>📨 Postulado</option>
-                                    <option value="interview" ${st === 'interview' ? 'selected' : ''}>🎯 Entrevista</option>
-                                    <option value="rejected_ats" ${st === 'rejected_ats' ? 'selected' : ''}>❌ Rechazo ATS (&lt;48h)</option>
-                                    <option value="rejected_interview" ${st === 'rejected_interview' ? 'selected' : ''}>❌ Rechazo Proceso</option>
+                                    <option value="new" ${st === 'new' ? 'selected' : ''}>Nueva</option>
+                                    <option value="saved" ${st === 'saved' ? 'selected' : ''}>Guardada</option>
+                                    <option value="applied" ${st === 'applied' ? 'selected' : ''}>Postulado</option>
+                                    <option value="interview" ${st === 'interview' ? 'selected' : ''}>Entrevista</option>
+                                    <option value="rejected_ats" ${st === 'rejected_ats' ? 'selected' : ''}>Rechazo ATS</option>
+                                    <option value="rejected_interview" ${st === 'rejected_interview' ? 'selected' : ''}>Rechazo Proceso</option>
                                 </select>
                             </div>
-                            <div style="margin-top: 14px;">
-                                <h3 class="job-title">${job.title}</h3>
-                                <p class="job-company-meta"><strong>${job.company}</strong> • ${job.location} • <span style="opacity:0.75; font-family:'JetBrains Mono',monospace; font-size:0.8rem;">${job.source} • ${job.published_at || ''}</span></p>
-                            </div>
+                            <h3 class="job-title">${job.title}</h3>
+                            <p class="job-company-meta"><strong>${job.company}</strong> · ${shortLocation} · <span style="font-family:'JetBrains Mono',monospace; font-size:0.75rem;">${job.source}</span></p>
                         </div>
 
-                        <div class="job-reason-box">
-                            ${job.reason_es}
+                        <div class="job-salary-inline">
+                            <span class="job-salary-amount">${job.salary_expected_range || '$34,000 - $46,000 USD'}</span>
+                            <button type="button" class="job-salary-copy-btn" data-salary="${job.salary_expected_range || '$34,000 - $46,000 USD'}">Copiar</button>
                         </div>
 
-                        <div class="job-salary-box">
-                            <div class="job-salary-header">
-                                <span class="job-salary-badge">💵 Expectativa Salarial Bruta Anual (Gross Base)</span>
-                                <button type="button" class="job-salary-copy-btn" data-salary="${job.salary_expected_range || '$34,000 - $46,000 USD'}">📋 Copiar Rango</button>
-                            </div>
-                            <div class="job-salary-amount">${job.salary_expected_range || '$34,000 - $46,000 USD'}</div>
-                            <div class="job-salary-hint">${job.salary_explanation || 'Rango bruto anual calibrado para perfil Early-Career en esquema contractor remoto internacional.'}</div>
-                        </div>
-
-                        <div>
-                            <div class="job-skills-wrap" style="margin-bottom: 12px;">
-                                ${skillsHtml}
-                            </div>
-                            <div class="job-obsidian-nodes">
-                                <span>💎 Nodos Obsidian inyectados:</span>
-                                <strong>${nodesHtml}</strong>
-                            </div>
+                        <div class="job-skills-wrap">
+                            ${skillsHtml}
                         </div>
 
                         <div class="job-actions-row">
                             <a href="${job.url}" target="_blank" rel="noopener" class="job-btn primary apply-link-btn" data-job-id="${job.job_id}">Postular ↗</a>
-                            <a href="${cvUrl}" download="${cvUrl.split('/').pop()}" class="job-btn cv-download-btn" data-cv-url="${cvUrl}" data-cv-filename="${cvUrl.split('/').pop()}">📄 CV ATS</a>
-                            <a href="${recruiterUrl}" target="_blank" rel="noopener" class="job-btn" title="Buscar Recruiters y Hiring Managers en LinkedIn">🔎 Recruiter ↗</a>
-                            <button type="button" class="job-btn copy-pitch-btn" data-pitch="${encodeURIComponent(job.outreach_linkedin_en || job.pitch_en || '')}">💬 DM LinkedIn</button>
-                            <button type="button" class="job-btn copy-email-btn" data-email="${encodeURIComponent(job.outreach_email_en || job.pitch_en || '')}">✉️ Email Frío</button>
+                            <a href="${cvUrl}" download="${cvUrl.split('/').pop()}" class="job-btn cv-download-btn" data-cv-url="${cvUrl}" data-cv-filename="${cvUrl.split('/').pop()}">CV PDF</a>
+                            <a href="${recruiterUrl}" target="_blank" rel="noopener" class="job-btn" title="Buscar Recruiters y Hiring Managers en LinkedIn">Recruiter ↗</a>
+                            <button type="button" class="job-btn copy-pitch-btn" data-pitch="${encodeURIComponent(job.outreach_linkedin_en || job.pitch_en || '')}">DM LinkedIn</button>
+                            <button type="button" class="job-btn copy-email-btn" data-email="${encodeURIComponent(job.outreach_email_en || job.pitch_en || '')}">Email</button>
                         </div>
                     `;
                     container.appendChild(card);
