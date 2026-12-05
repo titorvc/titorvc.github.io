@@ -633,16 +633,19 @@
             <div class="search-row">
                 <input type="text" id="radar-search" class="search-input" placeholder="Buscar puesto, empresa o tecnología..." />
                 <select id="radar-recency-filter" class="select-sm" aria-label="Antigüedad">
-                    <option value="21" selected>21 días</option>
-                    <option value="7">7 días</option>
                     <option value="3">72 horas</option>
+                    <option value="7">7 días</option>
+                    <option value="14" selected>14 días</option>
+                    <option value="21">21 días</option>
                 </select>
             </div>
 
             <div class="filter-row">
                 <div class="tabs" id="radar-filters">
-                    <button class="tab-btn active" data-filter="all">Todas</button>
-                    <button class="tab-btn" data-filter="latam_usd">LATAM / USD</button>
+                    <button class="tab-btn active" data-filter="top15">🎯 Top 15 Hoy</button>
+                    <button class="tab-btn" data-filter="all">Todas</button>
+                    <button class="tab-btn" data-filter="latam_usd">MX / LATAM</button>
+                    <button class="tab-btn" data-filter="us_visa_contractor">🇺🇸 Visa/Contractor</button>
                     <button class="tab-btn" data-filter="ai_ml_engineer">AI &amp; ML</button>
                     <button class="tab-btn" data-filter="data_engineer">Data Eng</button>
                     <button class="tab-btn" data-filter="python_backend_automation">Python</button>
@@ -652,7 +655,7 @@
 
                 <div class="sub-actions">
                     <label class="check-label" for="radar-hide-applied">
-                        <input type="checkbox" id="radar-hide-applied" />
+                        <input type="checkbox" id="radar-hide-applied" checked />
                         <span>Ocultar gestionadas</span>
                     </label>
                     <button type="button" id="radar-force-sync-btn" class="text-btn">Actualizar</button>
@@ -724,11 +727,11 @@
             const recencyFilterSelect = document.getElementById('radar-recency-filter');
             const forceSyncBtn = document.getElementById('radar-force-sync-btn');
 
-            let currentFilter = 'all';
+            let currentFilter = 'top15';
             let searchQuery = '';
             let visibleCount = 15;
-            let hideApplied = localStorage.getItem('nexus_hide_applied') === 'true';
-            let maxAgeDaysFilter = parseInt(localStorage.getItem('nexus_max_age_days') || '21', 10);
+            let hideApplied = localStorage.getItem('nexus_hide_applied') !== 'false';
+            let maxAgeDaysFilter = parseInt(localStorage.getItem('nexus_max_age_days') || '14', 10);
 
             if (hideAppliedCheckbox) hideAppliedCheckbox.checked = hideApplied;
             if (recencyFilterSelect) recencyFilterSelect.value = String(maxAgeDaysFilter);
@@ -902,17 +905,27 @@
                 renderJobs();
             });
 
+            function interviewRank(job) {
+                const age = computeAgeDays(job);
+                const tierBonus = (job.latam_tier === 'explicit_latam_usd' || job.latam_tier === 'mexico_bilingual')
+                    ? 12 : (job.latam_tier === 'us_visa_contractor' ? 3 : 0);
+                const freshBonus = age <= 2 ? 12 : age <= 5 ? 6 : age <= 7 ? 3 : age > 14 ? -8 : 0;
+                return (job.score || 0) + tierBonus + freshBonus;
+            }
+
             function renderJobs() {
                 const statuses = getStatuses();
                 const filtered = feed.jobs.filter(job => {
                     const st = statuses[job.job_id] || 'new';
-                    if (computeAgeDays(job) > maxAgeDaysFilter) return false;
-                    if (hideApplied && st !== 'new' && st !== 'saved') return false;
+                    if (currentFilter !== 'saved' && computeAgeDays(job) > maxAgeDaysFilter) return false;
+                    if (currentFilter !== 'saved' && hideApplied && st !== 'new' && st !== 'saved') return false;
                     if (currentFilter === 'saved') {
                         if (st === 'new') return false;
                     } else if (currentFilter === 'latam_usd') {
-                        if (job.latam_tier !== 'explicit_latam_usd') return false;
-                    } else if (currentFilter !== 'all') {
+                        if (job.latam_tier !== 'explicit_latam_usd' && job.latam_tier !== 'mexico_bilingual') return false;
+                    } else if (currentFilter === 'us_visa_contractor') {
+                        if (job.latam_tier !== 'us_visa_contractor') return false;
+                    } else if (currentFilter !== 'all' && currentFilter !== 'top15') {
                         if (job.archetype !== currentFilter) return false;
                     }
                     if (searchQuery) {
@@ -923,39 +936,38 @@
                 });
 
                 filtered.sort((a, b) => {
-                    const tA = a.score >= 80 ? 1 : 0;
-                    const tB = b.score >= 80 ? 1 : 0;
-                    if (tA !== tB) return tB - tA;
-                    const dA = computeAgeDays(a);
-                    const dB = computeAgeDays(b);
-                    if (dA !== dB) return dA - dB;
-                    return (b.score || 0) - (a.score || 0);
+                    const rDiff = interviewRank(b) - interviewRank(a);
+                    if (rDiff !== 0) return rDiff;
+                    return computeAgeDays(a) - computeAgeDays(b);
                 });
 
-                const slice = filtered.slice(0, visibleCount);
+                const effectiveLimit = currentFilter === 'top15' ? 15 : visibleCount;
+                const slice = filtered.slice(0, effectiveLimit);
                 container.innerHTML = '';
 
                 if (!slice.length) {
-                    container.innerHTML = '<div class="empty-state">No hay vacantes que coincidan con este filtro.</div>';
+                    container.innerHTML = '<div class="empty-state">No hay vacantes pendientes con este filtro. Prueba ampliar a 21 días o cambia de pestaña.</div>';
                     loadMoreBtn.style.display = 'none';
                     return;
                 }
 
                 const tierMap = {
-                    'explicit_latam_usd': 'LATAM / USD',
-                    'mexico_bilingual': 'MX Bilingüe',
-                    'global_remote': 'Global'
+                    'explicit_latam_usd': '🌎 LATAM / USD',
+                    'mexico_bilingual': '🇲🇽 México',
+                    'global_remote': '🌐 Global',
+                    'us_visa_contractor': '🇺🇸 Visa / Contractor'
                 };
 
                 slice.forEach(job => {
                     const st = statuses[job.job_id] || 'new';
                     const age = computeAgeDays(job);
-                    const ageLabel = age <= 0 ? 'Hoy' : age === 1 ? 'Ayer' : `${age}d`;
+                    const ageLabel = age <= 0 ? '🔥 Hoy' : age === 1 ? '⚡ Ayer' : age <= 3 ? `⚡ ${age}d` : `${age}d`;
                     const cvUrl = job.cv_pdf_url || archetypeCvs[job.archetype] || 'assets/cvs/Roberto_Vargas_CV_ai_ml_engineer.pdf';
                     const loc = (job.location || 'Remote').length > 36 ? job.location.slice(0, 36) + '…' : (job.location || 'Remote');
                     const skills = (job.matched_skills || []).slice(0, 5).join(' · ');
                     const salary = job.salary_expected_range || '$34,000 - $46,000 USD';
                     const recruiterUrl = job.recruiter_search_url || `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent('"' + job.company + '" (recruiter OR "talent acquisition" OR "hiring manager")')}`;
+                    const verifyHint = job.latam_tier === 'global_remote' ? '<span class="tier-tag" title="Global Remote sin mención explícita de LATAM; verifica requisitos de país al abrir">⚠ Verificar país</span>' : '';
 
                     const row = document.createElement('article');
                     row.className = 'job-row';
@@ -964,7 +976,8 @@
                             <div class="job-title-line">
                                 <h2 class="job-title">${job.title}</h2>
                                 <span class="score-tag ${job.score >= 80 ? 'high' : ''}">${job.score}%</span>
-                                <span class="tier-tag">${tierMap[job.latam_tier] || 'Remote'} · ${ageLabel}</span>
+                                <span class="tier-tag">${tierMap[job.latam_tier] || '🌐 Remote'} · ${ageLabel}</span>
+                                ${verifyHint}
                             </div>
                             <div class="job-meta">
                                 <strong>${job.company}</strong>
@@ -984,6 +997,7 @@
                                     <option value="interview" ${st === 'interview' ? 'selected' : ''}>Entrevista</option>
                                     <option value="rejected_ats" ${st === 'rejected_ats' ? 'selected' : ''}>Rechazo ATS</option>
                                     <option value="rejected_interview" ${st === 'rejected_interview' ? 'selected' : ''}>Rechazo Proceso</option>
+                                    <option value="discarded" ${st === 'discarded' ? 'selected' : ''}>Descartada</option>
                                 </select>
                                 <a href="${cvUrl}" download="${cvUrl.split('/').pop()}" class="btn cv-dl" data-url="${cvUrl}" data-file="${cvUrl.split('/').pop()}">CV</a>
                                 <a href="${job.url}" target="_blank" rel="noopener" class="btn btn-primary apply-btn" data-job-id="${job.job_id}">Postular ↗</a>
@@ -994,6 +1008,8 @@
                                 <button type="button" class="copy-dm" data-dm="${encodeURIComponent(job.outreach_linkedin_en || job.pitch_en || '')}">DM LinkedIn</button>
                                 <span>·</span>
                                 <button type="button" class="copy-email" data-email="${encodeURIComponent(job.outreach_email_en || job.pitch_en || '')}">Email</button>
+                                <span>·</span>
+                                <button type="button" class="discard-btn" data-job-id="${job.job_id}" title="Ocultar vacante (US-only, idioma o irrelevante)">✕ Descartar</button>
                             </div>
                         </div>
                     `;
@@ -1012,6 +1028,13 @@
                         if (hideApplied) renderJobs();
                     });
                 });
+                container.querySelectorAll('.discard-btn').forEach(el => {
+                    el.addEventListener('click', () => {
+                        setStatus(el.dataset.jobId, 'discarded');
+                        showToast('Vacante descartada');
+                        renderJobs();
+                    });
+                });
                 container.querySelectorAll('.status-select').forEach(sel => {
                     sel.addEventListener('change', () => {
                         setStatus(sel.dataset.jobId, sel.value);
@@ -1028,7 +1051,7 @@
                     el.addEventListener('click', () => copyText(decodeURIComponent(el.dataset.email || ''), 'Email copiado'));
                 });
 
-                loadMoreBtn.style.display = filtered.length > visibleCount ? 'inline-flex' : 'none';
+                loadMoreBtn.style.display = (currentFilter !== 'top15' && filtered.length > visibleCount) ? 'inline-flex' : 'none';
                 loadMoreBtn.textContent = `Mostrar más (${filtered.length - visibleCount} restantes)`;
             }
 
