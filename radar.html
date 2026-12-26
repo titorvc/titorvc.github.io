@@ -610,6 +610,7 @@
                     <a href="assets/cvs/Roberto_Vargas_CV_data_engineer.pdf" download="Roberto_Vargas_CV_data_engineer.pdf" class="chip-btn cv-download-btn">Data Engineer</a>
                     <a href="assets/cvs/Roberto_Vargas_CV_python_backend_automation.pdf" download="Roberto_Vargas_CV_python_backend_automation.pdf" class="chip-btn cv-download-btn">Python Backend</a>
                     <a href="assets/cvs/Roberto_Vargas_CV_data_analyst_bi.pdf" download="Roberto_Vargas_CV_data_analyst_bi.pdf" class="chip-btn cv-download-btn">Data Analyst / BI</a>
+                    <a href="assets/cvs/Roberto_Vargas_CV_devops_cloud_fullstack_jr.pdf" download="Roberto_Vargas_CV_devops_cloud_fullstack_jr.pdf" class="chip-btn cv-download-btn">DevOps / Full-Stack Jr</a>
                     <a href="assets/cvs/Roberto_Vargas_CV_music_audio_tech.pdf" download="Roberto_Vargas_CV_music_audio_tech.pdf" class="chip-btn cv-download-btn">Music &amp; Audio</a>
                 </div>
             </details>
@@ -630,13 +631,31 @@
         </div>
 
         <section class="toolbar">
-            <div class="search-row">
-                <input type="text" id="radar-search" class="search-input" placeholder="Buscar puesto, empresa o tecnología..." />
+            <div class="search-row" style="flex-wrap: wrap;">
+                <input type="text" id="radar-search" class="search-input" placeholder="Buscar puesto, empresa, bolsa o tecnología..." />
                 <select id="radar-recency-filter" class="select-sm" aria-label="Antigüedad">
-                    <option value="3">72 horas</option>
-                    <option value="7">7 días</option>
-                    <option value="14" selected>14 días</option>
-                    <option value="21">21 días</option>
+                    <option value="1">🔥 24 horas</option>
+                    <option value="3">⚡ 72 horas</option>
+                    <option value="7">🟢 7 días</option>
+                    <option value="14">📅 14 días</option>
+                    <option value="21" selected>🕒 21 días</option>
+                </select>
+                <select id="radar-source-filter" class="select-sm" aria-label="Bolsa de trabajo">
+                    <option value="all">Todas las bolsas</option>
+                </select>
+                <select id="radar-geo-filter" class="select-sm" aria-label="Modalidad / Región">
+                    <option value="all">Todas las regiones</option>
+                    <option value="merida_yucatan_local">📍 Mérida / Yucatán</option>
+                    <option value="latam_mx">🌎 MX / LATAM</option>
+                    <option value="global_remote">🌐 Remoto Global</option>
+                    <option value="us_visa_contractor">🇺🇸 Visa / Contractor</option>
+                </select>
+                <select id="radar-score-filter" class="select-sm" aria-label="Score mínimo">
+                    <option value="0">Score: Todos</option>
+                    <option value="55">Score >= 55%</option>
+                    <option value="65">Score >= 65%</option>
+                    <option value="75">Score >= 75%</option>
+                    <option value="80">Score >= 80%</option>
                 </select>
             </div>
 
@@ -644,12 +663,14 @@
                 <div class="tabs" id="radar-filters">
                     <button class="tab-btn active" data-filter="top15">🎯 Top 15 Hoy</button>
                     <button class="tab-btn" data-filter="all">Todas</button>
+                    <button class="tab-btn" data-filter="merida_yucatan_local">📍 Mérida</button>
                     <button class="tab-btn" data-filter="latam_usd">MX / LATAM</button>
-                    <button class="tab-btn" data-filter="us_visa_contractor">🇺🇸 Visa/Contractor</button>
                     <button class="tab-btn" data-filter="ai_ml_engineer">AI &amp; ML</button>
                     <button class="tab-btn" data-filter="data_engineer">Data Eng</button>
                     <button class="tab-btn" data-filter="python_backend_automation">Python</button>
                     <button class="tab-btn" data-filter="data_analyst_bi">Analytics</button>
+                    <button class="tab-btn" data-filter="devops_cloud_fullstack_jr">DevOps / Full-Stack</button>
+                    <button class="tab-btn" data-filter="music_audio_tech">Music / Audio</button>
                     <button class="tab-btn" data-filter="saved">CRM</button>
                 </div>
 
@@ -725,22 +746,51 @@
             const loadMoreBtn = document.getElementById('radar-load-more');
             const hideAppliedCheckbox = document.getElementById('radar-hide-applied');
             const recencyFilterSelect = document.getElementById('radar-recency-filter');
+            const sourceFilterSelect = document.getElementById('radar-source-filter');
+            const geoFilterSelect = document.getElementById('radar-geo-filter');
+            const scoreFilterSelect = document.getElementById('radar-score-filter');
             const forceSyncBtn = document.getElementById('radar-force-sync-btn');
 
             let currentFilter = 'top15';
             let searchQuery = '';
-            let visibleCount = 15;
+            let visibleCount = 25;
             let hideApplied = localStorage.getItem('nexus_hide_applied') !== 'false';
-            let maxAgeDaysFilter = parseInt(localStorage.getItem('nexus_max_age_days') || '14', 10);
+            let maxAgeDaysFilter = parseInt(localStorage.getItem('nexus_max_age_days') || '21', 10);
+            let sourceFilter = 'all';
+            let geoFilter = 'all';
+            let minScoreFilter = 0;
 
             if (hideAppliedCheckbox) hideAppliedCheckbox.checked = hideApplied;
             if (recencyFilterSelect) recencyFilterSelect.value = String(maxAgeDaysFilter);
 
+            function populateSourceFilter(f) {
+                if (!sourceFilterSelect || !f || !Array.isArray(f.jobs)) return;
+                const counts = {};
+                f.jobs.forEach(j => {
+                    const fam = j.source_family || (j.source || 'Otro').split('(')[0].trim();
+                    counts[fam] = (counts[fam] || 0) + 1;
+                });
+                const prev = sourceFilterSelect.value || 'all';
+                sourceFilterSelect.innerHTML = `<option value="all">Todas las bolsas (${f.jobs.length})</option>`;
+                Object.entries(counts)
+                    .sort((a, b) => b[1] - a[1])
+                    .forEach(([fam, cnt]) => {
+                        const opt = document.createElement('option');
+                        opt.value = fam;
+                        opt.textContent = `${fam} (${cnt})`;
+                        sourceFilterSelect.appendChild(opt);
+                    });
+                if ([...sourceFilterSelect.options].some(o => o.value === prev)) {
+                    sourceFilterSelect.value = prev;
+                }
+            }
+
             function updateStats(f) {
-                if (elNavSources) elNavSources.textContent = `${f.total_scanned_sources || 117} fuentes`;
+                if (elNavSources) elNavSources.textContent = `${f.total_scanned_sources || 250} fuentes`;
                 if (elTotal) elTotal.textContent = (f.total_active_matches || f.jobs.length).toLocaleString();
-                if (elHigh) elHigh.textContent = f.jobs.filter(j => j.score >= 80).length;
+                if (elHigh) elHigh.textContent = f.jobs.filter(j => j.score >= 75).length;
                 if (elSync && f.updated_at) elSync.textContent = f.updated_at;
+                populateSourceFilter(f);
             }
             updateStats(feed);
 
@@ -883,33 +933,56 @@
             recencyFilterSelect.addEventListener('change', () => {
                 maxAgeDaysFilter = parseInt(recencyFilterSelect.value, 10) || 21;
                 localStorage.setItem('nexus_max_age_days', String(maxAgeDaysFilter));
-                visibleCount = 15;
+                visibleCount = 25;
                 renderJobs();
             });
+            if (sourceFilterSelect) {
+                sourceFilterSelect.addEventListener('change', () => {
+                    sourceFilter = sourceFilterSelect.value || 'all';
+                    visibleCount = 25;
+                    renderJobs();
+                });
+            }
+            if (geoFilterSelect) {
+                geoFilterSelect.addEventListener('change', () => {
+                    geoFilter = geoFilterSelect.value || 'all';
+                    visibleCount = 25;
+                    renderJobs();
+                });
+            }
+            if (scoreFilterSelect) {
+                scoreFilterSelect.addEventListener('change', () => {
+                    minScoreFilter = parseInt(scoreFilterSelect.value, 10) || 0;
+                    visibleCount = 25;
+                    renderJobs();
+                });
+            }
             filterBtns.forEach(b => {
                 b.addEventListener('click', () => {
                     filterBtns.forEach(x => x.classList.remove('active'));
                     b.classList.add('active');
                     currentFilter = b.dataset.filter;
-                    visibleCount = 15;
+                    visibleCount = 25;
                     renderJobs();
                 });
             });
             searchInput.addEventListener('input', () => {
                 searchQuery = searchInput.value.trim().toLowerCase();
-                visibleCount = 15;
+                visibleCount = 25;
                 renderJobs();
             });
             loadMoreBtn.addEventListener('click', () => {
-                visibleCount += 15;
+                visibleCount += 25;
                 renderJobs();
             });
 
             function interviewRank(job) {
+                const isUnknown = Boolean(job.date_unknown);
                 const age = computeAgeDays(job);
-                const tierBonus = (job.latam_tier === 'explicit_latam_usd' || job.latam_tier === 'mexico_bilingual')
+                const tierBonus = (job.latam_tier === 'merida_yucatan_local' || job.latam_tier === 'explicit_latam_usd' || job.latam_tier === 'mexico_bilingual')
                     ? 12 : (job.latam_tier === 'us_visa_contractor' ? 3 : 0);
-                const freshBonus = age <= 2 ? 12 : age <= 5 ? 6 : age <= 7 ? 3 : age > 14 ? -8 : 0;
+                // Orden estricto por frescura + score (sin fecha nunca supera a vacantes frescas)
+                const freshBonus = isUnknown ? -12 : (age <= 1 ? 18 : age <= 3 ? 12 : age <= 7 ? 5 : age > 14 ? -8 : 0);
                 return (job.score || 0) + tierBonus + freshBonus;
             }
 
@@ -917,25 +990,47 @@
                 const statuses = getStatuses();
                 const filtered = feed.jobs.filter(job => {
                     const st = statuses[job.job_id] || 'new';
-                    if (currentFilter !== 'saved' && computeAgeDays(job) > maxAgeDaysFilter) return false;
+                    const isUnknown = Boolean(job.date_unknown);
+                    const age = computeAgeDays(job);
+                    if (currentFilter !== 'saved') {
+                        if (isUnknown && maxAgeDaysFilter < 21) return false;
+                        if (!isUnknown && age > maxAgeDaysFilter) return false;
+                    }
                     if (currentFilter !== 'saved' && hideApplied && st !== 'new' && st !== 'saved') return false;
+                    if (minScoreFilter > 0 && (job.score || 0) < minScoreFilter) return false;
+                    if (sourceFilter !== 'all') {
+                        const fam = job.source_family || (job.source || 'Otro').split('(')[0].trim();
+                        if (fam !== sourceFilter) return false;
+                    }
+                    if (geoFilter !== 'all') {
+                        if (geoFilter === 'latam_mx') {
+                            if (job.latam_tier !== 'explicit_latam_usd' && job.latam_tier !== 'mexico_bilingual' && job.latam_tier !== 'merida_yucatan_local') return false;
+                        } else if (job.latam_tier !== geoFilter) {
+                            return false;
+                        }
+                    }
                     if (currentFilter === 'saved') {
                         if (st === 'new') return false;
+                    } else if (currentFilter === 'merida_yucatan_local') {
+                        if (job.latam_tier !== 'merida_yucatan_local') return false;
                     } else if (currentFilter === 'latam_usd') {
-                        if (job.latam_tier !== 'explicit_latam_usd' && job.latam_tier !== 'mexico_bilingual') return false;
+                        if (job.latam_tier !== 'explicit_latam_usd' && job.latam_tier !== 'mexico_bilingual' && job.latam_tier !== 'merida_yucatan_local') return false;
                     } else if (currentFilter === 'us_visa_contractor') {
                         if (job.latam_tier !== 'us_visa_contractor') return false;
                     } else if (currentFilter !== 'all' && currentFilter !== 'top15') {
                         if (job.archetype !== currentFilter) return false;
                     }
                     if (searchQuery) {
-                        const hay = `${job.title} ${job.company} ${job.location} ${job.source} ${(job.matched_skills || []).join(' ')}`.toLowerCase();
+                        const hay = `${job.title} ${job.company} ${job.location} ${job.source} ${job.source_family || ''} ${(job.matched_skills || []).join(' ')}`.toLowerCase();
                         if (!hay.includes(searchQuery)) return false;
                     }
                     return true;
                 });
 
                 filtered.sort((a, b) => {
+                    // Priorizar fecha conocida sobre sin fecha, luego interviewRank (frescura + score), luego edad exacta
+                    const unkDiff = (a.date_unknown ? 1 : 0) - (b.date_unknown ? 1 : 0);
+                    if (unkDiff !== 0) return unkDiff;
                     const rDiff = interviewRank(b) - interviewRank(a);
                     if (rDiff !== 0) return rDiff;
                     return computeAgeDays(a) - computeAgeDays(b);
@@ -946,12 +1041,13 @@
                 container.innerHTML = '';
 
                 if (!slice.length) {
-                    container.innerHTML = '<div class="empty-state">No hay vacantes pendientes con este filtro. Prueba ampliar a 21 días o cambia de pestaña.</div>';
+                    container.innerHTML = '<div class="empty-state">No hay vacantes pendientes con este filtro. Prueba ampliar a 21 días o cambia de bolsa/pestaña.</div>';
                     loadMoreBtn.style.display = 'none';
                     return;
                 }
 
                 const tierMap = {
+                    'merida_yucatan_local': '📍 Mérida / Yucatán',
                     'explicit_latam_usd': '🌎 LATAM / USD',
                     'mexico_bilingual': '🇲🇽 México',
                     'global_remote': '🌐 Global',
@@ -960,8 +1056,10 @@
 
                 slice.forEach(job => {
                     const st = statuses[job.job_id] || 'new';
+                    const isUnknown = Boolean(job.date_unknown);
                     const age = computeAgeDays(job);
-                    const ageLabel = age <= 0 ? '🔥 Hoy' : age === 1 ? '⚡ Ayer' : age <= 3 ? `⚡ ${age}d` : `${age}d`;
+                    const ageLabel = isUnknown ? '⚠️ Sin fecha' : (age <= 0 ? '🔥 <24h NUEVA' : age === 1 ? '🔥 Ayer' : age <= 3 ? `⚡ ${age}d` : `${age}d`);
+                    const sourceBadge = job.source_family || (job.source || '').split('(')[0].trim();
                     const cvUrl = job.cv_pdf_url || archetypeCvs[job.archetype] || 'assets/cvs/Roberto_Vargas_CV_ai_ml_engineer.pdf';
                     const loc = (job.location || 'Remote').length > 36 ? job.location.slice(0, 36) + '…' : (job.location || 'Remote');
                     const skills = (job.matched_skills || []).slice(0, 5).join(' · ');
@@ -975,8 +1073,9 @@
                         <div class="job-main">
                             <div class="job-title-line">
                                 <h2 class="job-title">${job.title}</h2>
-                                <span class="score-tag ${job.score >= 80 ? 'high' : ''}">${job.score}%</span>
+                                <span class="score-tag ${job.score >= 75 ? 'high' : ''}">${job.score}%</span>
                                 <span class="tier-tag">${tierMap[job.latam_tier] || '🌐 Remote'} · ${ageLabel}</span>
+                                ${sourceBadge ? `<span class="tier-tag">${sourceBadge}</span>` : ''}
                                 ${verifyHint}
                             </div>
                             <div class="job-meta">
