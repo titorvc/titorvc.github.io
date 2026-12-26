@@ -542,36 +542,65 @@ a {
 }
 
 /* ==========================================================================
-   Technical Stack (Compact 4-Column Taxonomy)
+   Technical Stack (Minimalist 6x2 Swiss Icon Grid)
    ========================================================================== */
 .stack-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 28px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
 }
 
-.stack-col h3 {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--text-muted);
-    padding-bottom: 10px;
-    margin-bottom: 12px;
-    border-bottom: 1px solid var(--border);
-}
-
-.stack-col ul {
-    list-style: none;
+.stack-tile {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 24px 12px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+    transition: background-color 0.2s ease;
+    cursor: default;
 }
 
-.stack-col li {
-    font-size: 0.89rem;
-    color: var(--text-secondary);
+.stack-tile:hover {
+    background: var(--surface);
+}
+
+.stack-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    font-size: 26px;
+    line-height: 1;
+    filter: grayscale(100%) opacity(0.68);
+    transition: filter 0.22s ease, transform 0.22s ease;
+}
+
+[data-theme="dark"] .stack-icon {
+    filter: grayscale(100%) brightness(1.35) opacity(0.72);
+}
+
+.stack-tile:hover .stack-icon {
+    filter: grayscale(0%) brightness(1) opacity(1);
+    transform: translateY(-2px);
+}
+
+.stack-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    letter-spacing: 0.01em;
+    transition: color 0.2s ease;
+    text-align: center;
+}
+
+.stack-tile:hover .stack-label {
+    color: var(--text);
 }
 
 /* ==========================================================================
@@ -652,6 +681,12 @@ a {
 /* ==========================================================================
    Responsive
    ========================================================================== */
+@media (max-width: 960px) {
+    .stack-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
 @media (max-width: 780px) {
     .nav-links {
         display: none;
@@ -667,9 +702,12 @@ a {
     }
 
     .projects-grid,
-    .edu-grid,
-    .stack-grid {
+    .edu-grid {
         grid-template-columns: 1fr;
+    }
+
+    .stack-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .projects-grid {
