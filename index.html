@@ -31,14 +31,17 @@
 <body>
     <header class="site-header">
         <div class="container header-inner">
-            <a href="#top" class="brand">Roberto Vargas</a>
+            <a href="#top" class="brand">
+                <span class="brand-dot" aria-hidden="true"></span>
+                <span>Roberto Vargas</span>
+            </a>
 
             <nav aria-label="Primary">
                 <ul class="nav-links">
-                    <li><a href="#experience" data-i18n="nav_exp">Experience</a></li>
                     <li><a href="#projects" data-i18n="nav_proj">Projects</a></li>
-                    <li><a href="#education" data-i18n="nav_edu">Education</a></li>
+                    <li><a href="#experience" data-i18n="nav_exp">Experience</a></li>
                     <li><a href="#stack" data-i18n="nav_stack">Stack</a></li>
+                    <li><a href="#education" data-i18n="nav_edu">Education</a></li>
                     <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
                 </ul>
             </nav>
@@ -57,324 +60,410 @@
     </header>
 
     <main id="top">
-        <!-- Hero -->
-        <section class="hero">
+        <!-- Hero Bento -->
+        <section class="hero-section">
             <div class="container">
-                <p class="hero-eyebrow" data-i18n="hero_eyebrow">Merida, Mexico (UTC-6) &middot; Certified C1 English &middot; Remote &amp; Hybrid</p>
-                <h1 data-i18n="hero_title">Data &amp; AI Engineer building production pipelines and autonomous systems.</h1>
-                <p class="hero-lead" data-i18n="hero_lead">
-                    Early-career engineer specializing in Python ETL pipelines, SQL data modeling, predictive machine learning, and LLM/RAG orchestration. Focused on clean architecture, measurable business impact, and reliable deployment.
-                </p>
+                <div class="hero-bento">
+                    <div class="bento-card hero-main reveal">
+                        <div>
+                            <div class="status-pill">
+                                <span class="status-dot" aria-hidden="true"></span>
+                                <span data-i18n="hero_status">Available for Remote &amp; Hybrid &middot; UTC-6</span>
+                            </div>
+                            <h1 data-i18n="hero_title">Data &amp; AI Engineer building <em>production pipelines</em> and autonomous systems.</h1>
+                            <p class="hero-lead" data-i18n="hero_lead">
+                                Early-career engineer in Merida, Mexico (Certified C1 English) specializing in Python ETL pipelines, SQL data modeling, predictive ML, and LLM/RAG orchestration built for measurable business impact.
+                            </p>
+                        </div>
 
-                <div class="hero-actions">
-                    <a href="assets/cvs/Roberto_Vargas_CV_ai_ml_engineer.pdf" download="Roberto_Vargas_Resume.pdf" class="btn-primary" data-i18n="hero_cta">Download Resume (PDF)</a>
-                    <div class="inline-links">
-                        <a href="mailto:roberto.vargas99@outlook.com" class="text-link">Email &#8599;</a>
-                        <a href="https://github.com/titorvc" target="_blank" rel="noopener" class="text-link">GitHub &#8599;</a>
-                        <a href="https://linkedin.com/in/titorvc" target="_blank" rel="noopener" class="text-link">LinkedIn &#8599;</a>
+                        <div class="hero-actions">
+                            <a href="assets/cvs/Roberto_Vargas_CV_ai_ml_engineer.pdf" download="Roberto_Vargas_Resume.pdf" class="btn-primary" data-i18n="hero_cta">Download Resume (PDF)</a>
+                            <div class="inline-links">
+                                <a href="mailto:roberto.vargas99@outlook.com" class="text-link">Email &#8599;</a>
+                                <a href="https://github.com/titorvc" target="_blank" rel="noopener" class="text-link">GitHub &#8599;</a>
+                                <a href="https://linkedin.com/in/titorvc" target="_blank" rel="noopener" class="text-link">LinkedIn &#8599;</a>
+                            </div>
+                        </div>
                     </div>
-                </div>
 
-                <div class="metrics-strip">
-                    <div class="metric-item">
-                        <strong>124K+</strong>
-                        <span data-i18n="m1_label">ERP transactions reconciled</span>
-                    </div>
-                    <div class="metric-item">
-                        <strong>0.88</strong>
-                        <span data-i18n="m2_label">ROC-AUC retention model</span>
-                    </div>
-                    <div class="metric-item">
-                        <strong>278</strong>
-                        <span data-i18n="m3_label">Automated data &amp; ATS feeds</span>
-                    </div>
-                    <div class="metric-item">
-                        <strong>C1</strong>
-                        <span data-i18n="m4_label">British Council English</span>
-                    </div>
+                    <aside class="bento-card dark-anchor hero-metrics-card reveal" aria-label="Key metrics">
+                        <div class="metrics-card-label" data-i18n="kpi_header">VERIFIED IMPACT</div>
+                        <div class="metrics-grid-2x2">
+                            <div class="metric-box">
+                                <strong class="accent-num">124K+</strong>
+                                <span data-i18n="m1_label">ERP transactions reconciled</span>
+                            </div>
+                            <div class="metric-box">
+                                <strong>0.88</strong>
+                                <span data-i18n="m2_label">ROC-AUC retention model</span>
+                            </div>
+                            <div class="metric-box">
+                                <strong>278</strong>
+                                <span data-i18n="m3_label">Automated data &amp; ATS feeds</span>
+                            </div>
+                            <div class="metric-box">
+                                <strong class="accent-num">C1</strong>
+                                <span data-i18n="m4_label">British Council English</span>
+                            </div>
+                        </div>
+                        <div class="metrics-footer">
+                            <span>Merida, MX &middot; US Central</span>
+                            <span>Python &middot; SQL &middot; AI</span>
+                        </div>
+                    </aside>
                 </div>
             </div>
         </section>
 
-        <!-- Experience -->
-        <section id="experience" class="section">
-            <div class="container">
-                <div class="section-head">
-                    <h2 class="section-title" data-i18n="exp_heading">Experience</h2>
-                    <span class="section-index">01 / WORK</span>
-                </div>
-
-                <div class="exp-list">
-                    <article class="exp-item">
-                        <div class="exp-date">2025 &ndash; 2026</div>
-                        <div>
-                            <h3 class="exp-role" data-i18n="exp1_role">Data &amp; Machine Learning Engineer</h3>
-                            <p class="exp-company">Vinilos, Vidrio y Aluminio S.A. de C.V. &middot; Merida, Mexico</p>
-                            <ul class="exp-bullets">
-                                <li data-i18n="exp1_b1">Engineered an end-to-end Python ETL pipeline reconciling <strong>6 years of MicroSIP ERP exports (124K+ transactions, $85M+ MXN revenue)</strong> across 3,050 master catalog SKUs with strict schema validation and anomaly detection.</li>
-                                <li data-i18n="exp1_b2">Built a customer behavioral feature store (RFM, category affinity) and trained a temporally validated Random Forest classifier achieving <strong>0.88 Test ROC-AUC and 80% Precision@50</strong>, paired with LLM-generated WhatsApp sales scripts in a Streamlit operational dashboard.</li>
-                            </ul>
-                        </div>
-                    </article>
-
-                    <article class="exp-item">
-                        <div class="exp-date" data-i18n="exp2_date">Jan &ndash; May 2025</div>
-                        <div>
-                            <h3 class="exp-role" data-i18n="exp2_role">Data Research Intern</h3>
-                            <p class="exp-company">Preparatoria No. 2, UADY &middot; Merida, Mexico</p>
-                            <ul class="exp-bullets">
-                                <li data-i18n="exp2_b1">Extracted, normalized, and analyzed multi-cohort academic and socioeconomic datasets in Python (Pandas) and R, applying statistical hypothesis testing and correlation modeling to identify student academic risk factors.</li>
-                            </ul>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- Selected Projects (Top 6) -->
+        <!-- Selected Projects Bento (Top 6) -->
         <section id="projects" class="section">
             <div class="container">
-                <div class="section-head">
+                <div class="section-head reveal">
                     <h2 class="section-title" data-i18n="proj_heading">Selected Projects</h2>
-                    <span class="section-index">02 / CASE STUDIES</span>
+                    <span class="section-index">01 / CASE STUDIES</span>
                 </div>
 
-                <div class="projects-grid">
-                    <!-- 01 -->
-                    <article class="project-card">
+                <div class="projects-bento">
+                    <!-- 01 Featured Dark Anchor (7 cols) -->
+                    <article class="bento-card dark-anchor project-card col-7 reveal">
                         <div>
                             <div class="project-top">
-                                <span class="project-num">01</span>
-                                <span class="project-metric">0.88 ROC-AUC &middot; $85M+ MXN</span>
+                                <span class="project-num">01 &middot; FEATURED</span>
+                                <span class="project-badge">0.88 ROC-AUC &middot; $85M+ MXN</span>
                             </div>
                             <h3 data-i18n="p1_title">ERP Revenue ETL &amp; Predictive Retention ML</h3>
-                            <p data-i18n="p1_desc">Automated 6-year ERP reconciliation, slow-moving inventory segmentation, Random Forest buyer propensity scoring, and LLM-generated outreach scripts delivered via Streamlit.</p>
+                            <p data-i18n="p1_desc">Automated 6-year MicroSIP ERP reconciliation across 3,050 SKUs, slow-moving inventory segmentation, Random Forest buyer propensity scoring, and LLM-generated WhatsApp sales scripts via Streamlit.</p>
                         </div>
+
+                        <div class="viz-box" aria-hidden="true">
+                            <div class="viz-caption">
+                                <span>TEMPORAL VALIDATION &middot; ROC CURVE</span>
+                                <span>AUC = 0.88 &middot; P@50 = 80%</span>
+                            </div>
+                            <svg class="viz-svg" viewBox="0 0 360 88" fill="none">
+                                <line x1="12" y1="76" x2="348" y2="76" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+                                <line x1="12" y1="12" x2="12" y2="76" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+                                <line x1="12" y1="76" x2="348" y2="12" stroke="rgba(148,163,184,0.25)" stroke-width="1" stroke-dasharray="4 4"/>
+                                <path d="M12 76 C 36 32, 74 17, 145 14 C 215 12, 285 12, 348 12 L 348 76 Z" fill="rgba(59,130,246,0.16)"/>
+                                <path d="M12 76 C 36 32, 74 17, 145 14 C 215 12, 285 12, 348 12" stroke="#60A5FA" stroke-width="2.4" stroke-linecap="round"/>
+                                <circle cx="78" cy="21" r="4" fill="#60A5FA"/>
+                            </svg>
+                        </div>
+
                         <div class="project-foot">
                             <span class="project-tags">Python &middot; Pandas &middot; Scikit-learn &middot; LLMs &middot; Streamlit</span>
-                            <div style="display:flex; gap:14px; align-items:center;">
+                            <div class="project-links">
                                 <a href="assets/docs/proyecto_vinilos.pdf" target="_blank" rel="noopener" class="project-link" data-i18n="view_report">Report &#8599;</a>
                                 <a href="https://github.com/titorvc/vinilos-inventory-ml-pipeline" target="_blank" rel="noopener" class="project-link">GitHub &#8599;</a>
                             </div>
                         </div>
                     </article>
 
-                    <!-- 02 -->
-                    <article class="project-card">
+                    <!-- 02 Job Hunter AI (5 cols) -->
+                    <article class="bento-card project-card col-5 reveal">
                         <div>
                             <div class="project-top">
                                 <span class="project-num">02</span>
-                                <span class="project-metric">278 APIs &middot; SQLite WAL</span>
+                                <span class="project-badge">278 APIs &middot; SQLite WAL</span>
                             </div>
                             <h3 data-i18n="p2_title">Autonomous Job Intelligence &amp; ATS CV Forger</h3>
-                            <p data-i18n="p2_desc">Two-phase concurrent ETL engine connected to an Obsidian Knowledge Graph that ingests 278 global/LATAM job APIs and ATS boards, ranks role fit, and compiles 1-page ATS PDFs with ReportLab.</p>
+                            <p data-i18n="p2_desc">Two-phase concurrent ETL engine connected to an Obsidian Knowledge Graph ingesting 278 global/LATAM APIs and ATS boards, ranking fit, and compiling 1-page ATS PDFs with ReportLab.</p>
                         </div>
+
+                        <div class="viz-box" aria-hidden="true">
+                            <div class="viz-caption">
+                                <span>2-PHASE ETL THROUGHPUT</span>
+                                <span>83s CYCLE</span>
+                            </div>
+                            <svg class="viz-svg" viewBox="0 0 260 64" fill="none">
+                                <rect x="4" y="16" width="64" height="32" rx="8" fill="rgba(37,99,235,0.12)" stroke="#2563EB" stroke-width="1.2"/>
+                                <text x="36" y="36" text-anchor="middle" fill="#2563EB" font-family="JetBrains Mono, monospace" font-size="9">278 APIs</text>
+                                <path d="M72 32h18" stroke="#64748B" stroke-width="1.3" stroke-linecap="round"/>
+                                <rect x="94" y="16" width="70" height="32" rx="8" fill="rgba(15,23,42,0.06)" stroke="#64748B" stroke-width="1"/>
+                                <text x="129" y="36" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="9">17.4K RAW</text>
+                                <path d="M168 32h18" stroke="#64748B" stroke-width="1.3" stroke-linecap="round"/>
+                                <rect x="190" y="16" width="66" height="32" rx="8" fill="#2563EB"/>
+                                <text x="223" y="36" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="9">ATS PDFs</text>
+                            </svg>
+                        </div>
+
                         <div class="project-foot">
-                            <span class="project-tags">Python &middot; SQLite WAL &middot; ReportLab &middot; Groq/Ollama &middot; systemd</span>
-                            <a href="https://github.com/titorvc/data-job-hunter-pipeline" target="_blank" rel="noopener" class="project-link">GitHub &#8599;</a>
+                            <span class="project-tags">Python &middot; SQLite WAL &middot; ReportLab &middot; systemd</span>
+                            <div class="project-links">
+                                <a href="https://github.com/titorvc/data-job-hunter-pipeline" target="_blank" rel="noopener" class="project-link">GitHub &#8599;</a>
+                            </div>
                         </div>
                     </article>
 
-                    <!-- 03 -->
-                    <article class="project-card">
+                    <!-- 03 LangGraph Multi-Agent (5 cols) -->
+                    <article class="bento-card project-card col-5 reveal">
                         <div>
                             <div class="project-top">
                                 <span class="project-num">03</span>
-                                <span class="project-metric">5 Agents &middot; HITL Gates</span>
+                                <span class="project-badge">5 Agents &middot; HITL Gates</span>
                             </div>
                             <h3 data-i18n="p3_title">Multi-Agent AI Consulting Orchestrator</h3>
                             <p data-i18n="p3_desc">Stateful LangGraph architecture coordinating five specialized agents (Feasibility, Data Engineering, EDA, ML Architecture, Model Builder) with Human-in-the-Loop approval checkpoints.</p>
                         </div>
+
+                        <div class="viz-box" aria-hidden="true">
+                            <div class="viz-caption">
+                                <span>LANGGRAPH STATE MACHINE</span>
+                                <span>HITL VERIFIED</span>
+                            </div>
+                            <svg class="viz-svg" viewBox="0 0 260 62" fill="none">
+                                <path d="M28 31 H86 M112 31 H148 M174 31 H232" stroke="#94A3B8" stroke-width="1.4"/>
+                                <circle cx="28" cy="31" r="11" fill="rgba(37,99,235,0.12)" stroke="#2563EB" stroke-width="1.3"/>
+                                <text x="28" y="34" text-anchor="middle" fill="#2563EB" font-family="JetBrains Mono, monospace" font-size="8">A1</text>
+                                <circle cx="99" cy="31" r="11" fill="rgba(37,99,235,0.12)" stroke="#2563EB" stroke-width="1.3"/>
+                                <text x="99" y="34" text-anchor="middle" fill="#2563EB" font-family="JetBrains Mono, monospace" font-size="8">A2</text>
+                                <rect x="148" y="20" width="28" height="22" rx="6" fill="#2563EB"/>
+                                <text x="162" y="34" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="7.5">HITL</text>
+                                <circle cx="232" cy="31" r="11" fill="rgba(37,99,235,0.12)" stroke="#2563EB" stroke-width="1.3"/>
+                                <text x="232" y="34" text-anchor="middle" fill="#2563EB" font-family="JetBrains Mono, monospace" font-size="8">ML</text>
+                            </svg>
+                        </div>
+
                         <div class="project-foot">
-                            <span class="project-tags">LangGraph &middot; FastAPI &middot; Pydantic &middot; Docker Compose</span>
-                            <a href="https://github.com/titorvc/agentic-consulting-command-center" target="_blank" rel="noopener" class="project-link">GitHub &#8599;</a>
+                            <span class="project-tags">LangGraph &middot; FastAPI &middot; Pydantic &middot; Docker</span>
+                            <div class="project-links">
+                                <a href="https://github.com/titorvc/agentic-consulting-command-center" target="_blank" rel="noopener" class="project-link">GitHub &#8599;</a>
+                            </div>
                         </div>
                     </article>
 
-                    <!-- 04 -->
-                    <article class="project-card">
+                    <!-- 04 Music Intelligence (7 cols, soft cobalt tint) -->
+                    <article class="bento-card soft-tint project-card col-7 reveal">
                         <div>
                             <div class="project-top">
                                 <span class="project-num">04</span>
-                                <span class="project-metric">Spotify API &middot; OSINT CRM</span>
+                                <span class="project-badge">Spotify API &middot; OSINT CRM</span>
                             </div>
                             <h3 data-i18n="p4_title">Music Intelligence &amp; Autonomous Outreach Agent</h3>
-                            <p data-i18n="p4_desc">Multi-channel discovery agent combining Spotify Web API, Bandcamp scraping, and LiteLLM/Groq with Pydantic validation guardrails synced to a local Markdown CRM.</p>
+                            <p data-i18n="p4_desc">Multi-channel artist discovery agent combining Spotify Web API metadata, Bandcamp scraping, and LiteLLM/Groq with strict Pydantic validation guardrails synced to a local Markdown CRM and automated SMTP dispatch.</p>
                         </div>
+
                         <div class="project-foot">
-                            <span class="project-tags">Python &middot; Spotify API &middot; LiteLLM &middot; Pydantic &middot; SMTP</span>
-                            <a href="https://github.com/titorvc/music-lead-gen" target="_blank" rel="noopener" class="project-link">GitHub &#8599;</a>
+                            <span class="project-tags">Python &middot; Spotify Web API &middot; LiteLLM / Groq &middot; Pydantic &middot; SMTP</span>
+                            <div class="project-links">
+                                <a href="https://github.com/titorvc/music-lead-gen" target="_blank" rel="noopener" class="project-link">GitHub &#8599;</a>
+                            </div>
                         </div>
                     </article>
 
-                    <!-- 05 -->
-                    <article class="project-card">
+                    <!-- 05 Microservices API (6 cols) -->
+                    <article class="bento-card project-card col-6 reveal">
                         <div>
                             <div class="project-top">
                                 <span class="project-num">05</span>
-                                <span class="project-metric">Docker &middot; ACID Tests</span>
+                                <span class="project-badge">Docker &middot; ACID Tests</span>
                             </div>
                             <h3 data-i18n="p5_title">Containerized Microservices REST API</h3>
                             <p data-i18n="p5_desc">Production-oriented microservices stack with FastAPI, PostgreSQL 16, Redis, and Nginx reverse proxy on isolated Docker networks, backed by headless concurrency and latency test suites.</p>
                         </div>
                         <div class="project-foot">
                             <span class="project-tags">FastAPI &middot; PostgreSQL 16 &middot; Redis &middot; Nginx &middot; Docker</span>
-                            <a href="https://github.com/titorvc/datacenter-server-app" target="_blank" rel="noopener" class="project-link">GitHub &#8599;</a>
+                            <div class="project-links">
+                                <a href="https://github.com/titorvc/datacenter-server-app" target="_blank" rel="noopener" class="project-link">GitHub &#8599;</a>
+                            </div>
                         </div>
                     </article>
 
-                    <!-- 06 -->
-                    <article class="project-card">
+                    <!-- 06 Nexus OS Daemons (6 cols) -->
+                    <article class="bento-card project-card col-6 reveal">
                         <div>
                             <div class="project-top">
                                 <span class="project-num">06</span>
-                                <span class="project-metric">&lt;20ms IPC &middot; Linux</span>
+                                <span class="project-badge">&lt;20ms IPC &middot; Linux</span>
                             </div>
                             <h3 data-i18n="p6_title">Nexus OS: Low-Latency Linux Daemons</h3>
                             <p data-i18n="p6_desc">Suite of background Python/systemd services using UNIX domain sockets, explicit Finite State Machines, and vectorized NumPy K-Means clustering in CIELAB space for automated desktop orchestration.</p>
                         </div>
                         <div class="project-foot">
                             <span class="project-tags">Python &middot; UNIX Sockets &middot; FSM &middot; NumPy &middot; systemd</span>
-                            <a href="https://github.com/titorvc/nexus-os-linux-daemons" target="_blank" rel="noopener" class="project-link">GitHub &#8599;</a>
+                            <div class="project-links">
+                                <a href="https://github.com/titorvc/nexus-os-linux-daemons" target="_blank" rel="noopener" class="project-link">GitHub &#8599;</a>
+                            </div>
                         </div>
                     </article>
                 </div>
             </div>
         </section>
 
-        <!-- Education & Certifications -->
-        <section id="education" class="section">
+        <!-- Experience Bento -->
+        <section id="experience" class="section">
             <div class="container">
-                <div class="section-head">
-                    <h2 class="section-title" data-i18n="edu_heading">Education &amp; Credentials</h2>
-                    <span class="section-index">03 / BACKGROUND</span>
+                <div class="section-head reveal">
+                    <h2 class="section-title" data-i18n="exp_heading">Experience</h2>
+                    <span class="section-index">02 / WORK</span>
                 </div>
 
-                <div class="edu-grid">
-                    <div class="edu-block">
+                <div class="exp-bento">
+                    <article class="bento-card exp-card-main reveal">
+                        <div class="exp-head">
+                            <h3 class="exp-role" data-i18n="exp1_role">Data &amp; Machine Learning Engineer</h3>
+                            <span class="exp-date">2025 &ndash; 2026</span>
+                        </div>
+                        <p class="exp-company">Vinilos, Vidrio y Aluminio S.A. de C.V. &middot; Merida, Mexico</p>
+                        <ul class="exp-bullets">
+                            <li data-i18n="exp1_b1">Engineered an end-to-end Python ETL pipeline reconciling <strong>6 years of MicroSIP ERP exports (124K+ transactions, $85M+ MXN revenue)</strong> across 3,050 master catalog SKUs with strict schema validation and anomaly detection.</li>
+                            <li data-i18n="exp1_b2">Built a customer behavioral feature store (RFM, category affinity) and trained a temporally validated Random Forest classifier achieving <strong>0.88 Test ROC-AUC and 80% Precision@50</strong>, paired with LLM-generated WhatsApp sales scripts in a Streamlit operational dashboard.</li>
+                        </ul>
+                    </article>
+
+                    <article class="bento-card exp-card-side reveal">
+                        <div class="exp-head">
+                            <h3 class="exp-role" data-i18n="exp2_role">Data Research Intern</h3>
+                            <span class="exp-date" data-i18n="exp2_date">Jan &ndash; May 2025</span>
+                        </div>
+                        <p class="exp-company">Preparatoria No. 2, UADY &middot; Merida, Mexico</p>
+                        <ul class="exp-bullets">
+                            <li data-i18n="exp2_b1">Extracted, normalized, and analyzed multi-cohort academic and socioeconomic datasets in Python (Pandas) and R, applying statistical hypothesis testing and correlation modeling to identify student academic risk factors.</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Stack (6x2 Icon Grid in Bento Card) -->
+        <section id="stack" class="section">
+            <div class="container">
+                <div class="section-head reveal">
+                    <h2 class="section-title" data-i18n="stack_heading">Technical Stack</h2>
+                    <span class="section-index">03 / TOOLS</span>
+                </div>
+
+                <div class="bento-card stack-bento-wrap reveal">
+                    <div class="stack-grid" role="list" aria-label="Core technical stack">
+                        <div class="stack-tile" role="listitem">
+                            <i class="stack-icon devicon-python-plain colored" aria-hidden="true"></i>
+                            <span class="stack-label">Python</span>
+                        </div>
+                        <div class="stack-tile" role="listitem">
+                            <i class="stack-icon devicon-postgresql-plain colored" aria-hidden="true"></i>
+                            <span class="stack-label">PostgreSQL</span>
+                        </div>
+                        <div class="stack-tile" role="listitem">
+                            <i class="stack-icon devicon-googlecloud-plain colored" aria-hidden="true"></i>
+                            <span class="stack-label">BigQuery</span>
+                        </div>
+                        <div class="stack-tile" role="listitem">
+                            <i class="stack-icon devicon-apacheairflow-plain colored" aria-hidden="true"></i>
+                            <span class="stack-label">Airflow</span>
+                        </div>
+                        <div class="stack-tile" role="listitem">
+                            <i class="stack-icon devicon-scikitlearn-plain colored" aria-hidden="true"></i>
+                            <span class="stack-label">Scikit-learn</span>
+                        </div>
+                        <div class="stack-tile" role="listitem">
+                            <span class="stack-icon" aria-hidden="true">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                                    <circle cx="5" cy="12" r="2.6" fill="#10B981"/>
+                                    <circle cx="19" cy="6" r="2.6" fill="#059669"/>
+                                    <circle cx="19" cy="18" r="2.6" fill="#059669"/>
+                                    <circle cx="12" cy="12" r="2.6" fill="#14B8A6"/>
+                                    <path d="M7.6 12h1.8M14.2 10.7l2.6-3.2M14.2 13.3l2.6 3.2" stroke="#10B981" stroke-width="1.8" stroke-linecap="round"/>
+                                </svg>
+                            </span>
+                            <span class="stack-label">LangGraph</span>
+                        </div>
+                        <div class="stack-tile" role="listitem">
+                            <i class="stack-icon devicon-fastapi-plain colored" aria-hidden="true"></i>
+                            <span class="stack-label">FastAPI</span>
+                        </div>
+                        <div class="stack-tile" role="listitem">
+                            <i class="stack-icon devicon-docker-plain colored" aria-hidden="true"></i>
+                            <span class="stack-label">Docker</span>
+                        </div>
+                        <div class="stack-tile" role="listitem">
+                            <i class="stack-icon devicon-linux-plain colored" aria-hidden="true"></i>
+                            <span class="stack-label">Linux</span>
+                        </div>
+                        <div class="stack-tile" role="listitem">
+                            <i class="stack-icon devicon-git-plain colored" aria-hidden="true"></i>
+                            <span class="stack-label">Git</span>
+                        </div>
+                        <div class="stack-tile" role="listitem">
+                            <i class="stack-icon devicon-streamlit-plain colored" aria-hidden="true"></i>
+                            <span class="stack-label">Streamlit</span>
+                        </div>
+                        <div class="stack-tile" role="listitem">
+                            <span class="stack-icon" aria-hidden="true">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                                    <rect x="4" y="13" width="3.6" height="7" rx="1" fill="#F2C811"/>
+                                    <rect x="10.2" y="9" width="3.6" height="11" rx="1" fill="#E5A900"/>
+                                    <rect x="16.4" y="4" width="3.6" height="16" rx="1" fill="#C88A00"/>
+                                </svg>
+                            </span>
+                            <span class="stack-label">Power BI</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education & Certifications Bento -->
+        <section id="education" class="section">
+            <div class="container">
+                <div class="section-head reveal">
+                    <h2 class="section-title" data-i18n="edu_heading">Education &amp; Credentials</h2>
+                    <span class="section-index">04 / BACKGROUND</span>
+                </div>
+
+                <div class="edu-bento">
+                    <div class="bento-card edu-card reveal">
                         <h3 data-i18n="edu_degree">B.S. in Data Engineering</h3>
                         <p class="edu-meta">Universidad Polit&eacute;cnica de Yucat&aacute;n (UPY) &middot; 2023 &ndash; Present</p>
                         <p class="edu-desc" data-i18n="edu_desc">Focus on data warehousing, statistical modeling, machine learning, and distributed data systems. Certified C1 Advanced English (British Council APTIS).</p>
                     </div>
 
-                    <div class="cert-links">
-                        <a href="https://g.dev/titorvc" target="_blank" rel="noopener" class="cert-row">
-                            <span>Google Developers Profile</span>
-                            <span data-i18n="cert_badges">Verified Badges &#8599;</span>
-                        </a>
-                        <a href="https://www.skills.google/public_profiles/0b4b36e0-9c60-4529-892f-967c1249e1e1" target="_blank" rel="noopener" class="cert-row">
-                            <span>Google Cloud Skills Boost</span>
-                            <span data-i18n="cert_cloud">Learning Path &#8599;</span>
-                        </a>
-                        <a href="https://linkedin.com/in/titorvc" target="_blank" rel="noopener" class="cert-row">
-                            <span>LinkedIn &amp; APTIS C1 English</span>
-                            <span data-i18n="cert_profile">Credentials &#8599;</span>
-                        </a>
+                    <div class="bento-card cert-card reveal">
+                        <div class="cert-links">
+                            <a href="https://g.dev/titorvc" target="_blank" rel="noopener" class="cert-row">
+                                <span>Google Developers Profile</span>
+                                <span data-i18n="cert_badges">Verified Badges &#8599;</span>
+                            </a>
+                            <a href="https://www.skills.google/public_profiles/0b4b36e0-9c60-4529-892f-967c1249e1e1" target="_blank" rel="noopener" class="cert-row">
+                                <span>Google Cloud Skills Boost</span>
+                                <span data-i18n="cert_cloud">Learning Path &#8599;</span>
+                            </a>
+                            <a href="https://linkedin.com/in/titorvc" target="_blank" rel="noopener" class="cert-row">
+                                <span>LinkedIn &amp; APTIS C1 English</span>
+                                <span data-i18n="cert_profile">Credentials &#8599;</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Technical Stack -->
-        <section id="stack" class="section">
+        <!-- Contact Dark Anchor Card -->
+        <section id="contact" class="section">
             <div class="container">
-                <div class="section-head">
-                    <h2 class="section-title" data-i18n="stack_heading">Technical Stack</h2>
-                    <span class="section-index">04 / TOOLS</span>
-                </div>
+                <div class="bento-card dark-anchor contact-card reveal">
+                    <div class="contact-copy">
+                        <h2 data-i18n="contact_title">Let&rsquo;s build something reliable.</h2>
+                        <p data-i18n="contact_desc">Available for remote international roles (US/LATAM time zones) and hybrid opportunities in Merida, Yucatan.</p>
+                    </div>
 
-                <div class="stack-grid" role="list" aria-label="Core technical stack">
-                    <div class="stack-tile" role="listitem">
-                        <i class="stack-icon devicon-python-plain colored" aria-hidden="true"></i>
-                        <span class="stack-label">Python</span>
+                    <div class="contact-links">
+                        <a href="mailto:roberto.vargas99@outlook.com" class="contact-row">
+                            <span>Email</span>
+                            <span>roberto.vargas99@outlook.com &#8599;</span>
+                        </a>
+                        <a href="https://linkedin.com/in/titorvc" target="_blank" rel="noopener" class="contact-row">
+                            <span>LinkedIn</span>
+                            <span>/in/titorvc &#8599;</span>
+                        </a>
+                        <a href="https://github.com/titorvc" target="_blank" rel="noopener" class="contact-row">
+                            <span>GitHub</span>
+                            <span>@titorvc &#8599;</span>
+                        </a>
+                        <a href="https://wa.me/529996405649" target="_blank" rel="noopener" class="contact-row">
+                            <span>WhatsApp</span>
+                            <span>+52 999 640 5649 &#8599;</span>
+                        </a>
                     </div>
-                    <div class="stack-tile" role="listitem">
-                        <i class="stack-icon devicon-postgresql-plain colored" aria-hidden="true"></i>
-                        <span class="stack-label">PostgreSQL</span>
-                    </div>
-                    <div class="stack-tile" role="listitem">
-                        <i class="stack-icon devicon-googlecloud-plain colored" aria-hidden="true"></i>
-                        <span class="stack-label">BigQuery</span>
-                    </div>
-                    <div class="stack-tile" role="listitem">
-                        <i class="stack-icon devicon-apacheairflow-plain colored" aria-hidden="true"></i>
-                        <span class="stack-label">Airflow</span>
-                    </div>
-                    <div class="stack-tile" role="listitem">
-                        <i class="stack-icon devicon-scikitlearn-plain colored" aria-hidden="true"></i>
-                        <span class="stack-label">Scikit-learn</span>
-                    </div>
-                    <div class="stack-tile" role="listitem">
-                        <span class="stack-icon" aria-hidden="true">
-                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-                                <circle cx="5" cy="12" r="2.6" fill="#10B981"/>
-                                <circle cx="19" cy="6" r="2.6" fill="#059669"/>
-                                <circle cx="19" cy="18" r="2.6" fill="#059669"/>
-                                <circle cx="12" cy="12" r="2.6" fill="#14B8A6"/>
-                                <path d="M7.6 12h1.8M14.2 10.7l2.6-3.2M14.2 13.3l2.6 3.2" stroke="#10B981" stroke-width="1.8" stroke-linecap="round"/>
-                            </svg>
-                        </span>
-                        <span class="stack-label">LangGraph</span>
-                    </div>
-                    <div class="stack-tile" role="listitem">
-                        <i class="stack-icon devicon-fastapi-plain colored" aria-hidden="true"></i>
-                        <span class="stack-label">FastAPI</span>
-                    </div>
-                    <div class="stack-tile" role="listitem">
-                        <i class="stack-icon devicon-docker-plain colored" aria-hidden="true"></i>
-                        <span class="stack-label">Docker</span>
-                    </div>
-                    <div class="stack-tile" role="listitem">
-                        <i class="stack-icon devicon-linux-plain colored" aria-hidden="true"></i>
-                        <span class="stack-label">Linux</span>
-                    </div>
-                    <div class="stack-tile" role="listitem">
-                        <i class="stack-icon devicon-git-plain colored" aria-hidden="true"></i>
-                        <span class="stack-label">Git</span>
-                    </div>
-                    <div class="stack-tile" role="listitem">
-                        <i class="stack-icon devicon-streamlit-plain colored" aria-hidden="true"></i>
-                        <span class="stack-label">Streamlit</span>
-                    </div>
-                    <div class="stack-tile" role="listitem">
-                        <span class="stack-icon" aria-hidden="true">
-                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-                                <rect x="4" y="13" width="3.6" height="7" rx="1" fill="#F2C811"/>
-                                <rect x="10.2" y="9" width="3.6" height="11" rx="1" fill="#E5A900"/>
-                                <rect x="16.4" y="4" width="3.6" height="16" rx="1" fill="#C88A00"/>
-                            </svg>
-                        </span>
-                        <span class="stack-label">Power BI</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact -->
-        <section id="contact" class="contact-section">
-            <div class="container contact-grid">
-                <div class="contact-copy">
-                    <h2 data-i18n="contact_title">Let&rsquo;s build something reliable.</h2>
-                    <p data-i18n="contact_desc">Available for remote international roles (US/LATAM time zones) and hybrid opportunities in Merida, Yucatan.</p>
-                </div>
-
-                <div class="contact-links">
-                    <a href="mailto:roberto.vargas99@outlook.com" class="contact-row">
-                        <span>Email</span>
-                        <span>roberto.vargas99@outlook.com &#8599;</span>
-                    </a>
-                    <a href="https://linkedin.com/in/titorvc" target="_blank" rel="noopener" class="contact-row">
-                        <span>LinkedIn</span>
-                        <span>/in/titorvc &#8599;</span>
-                    </a>
-                    <a href="https://github.com/titorvc" target="_blank" rel="noopener" class="contact-row">
-                        <span>GitHub</span>
-                        <span>@titorvc &#8599;</span>
-                    </a>
-                    <a href="https://wa.me/529996405649" target="_blank" rel="noopener" class="contact-row">
-                        <span>WhatsApp</span>
-                        <span>+52 999 640 5649 &#8599;</span>
-                    </a>
                 </div>
             </div>
         </section>
@@ -397,10 +486,11 @@
                     nav_edu: "Education",
                     nav_stack: "Stack",
                     nav_contact: "Contact",
-                    hero_eyebrow: "Merida, Mexico (UTC-6) \u00b7 Certified C1 English \u00b7 Remote & Hybrid",
-                    hero_title: "Data & AI Engineer building production pipelines and autonomous systems.",
-                    hero_lead: "Early-career engineer specializing in Python ETL pipelines, SQL data modeling, predictive machine learning, and LLM/RAG orchestration. Focused on clean architecture, measurable business impact, and reliable deployment.",
+                    hero_status: "Available for Remote & Hybrid \u00b7 UTC-6",
+                    hero_title: "Data & AI Engineer building <em>production pipelines</em> and autonomous systems.",
+                    hero_lead: "Early-career engineer in Merida, Mexico (Certified C1 English) specializing in Python ETL pipelines, SQL data modeling, predictive ML, and LLM/RAG orchestration built for measurable business impact.",
                     hero_cta: "Download Resume (PDF)",
+                    kpi_header: "VERIFIED IMPACT",
                     m1_label: "ERP transactions reconciled",
                     m2_label: "ROC-AUC retention model",
                     m3_label: "Automated data & ATS feeds",
@@ -414,14 +504,14 @@
                     exp2_b1: "Extracted, normalized, and analyzed multi-cohort academic and socioeconomic datasets in Python (Pandas) and R, applying statistical hypothesis testing and correlation modeling to identify student academic risk factors.",
                     proj_heading: "Selected Projects",
                     p1_title: "ERP Revenue ETL & Predictive Retention ML",
-                    p1_desc: "Automated 6-year ERP reconciliation, slow-moving inventory segmentation, Random Forest buyer propensity scoring, and LLM-generated outreach scripts delivered via Streamlit.",
+                    p1_desc: "Automated 6-year MicroSIP ERP reconciliation across 3,050 SKUs, slow-moving inventory segmentation, Random Forest buyer propensity scoring, and LLM-generated WhatsApp sales scripts via Streamlit.",
                     view_report: "Report \u2197",
                     p2_title: "Autonomous Job Intelligence & ATS CV Forger",
-                    p2_desc: "Two-phase concurrent ETL engine connected to an Obsidian Knowledge Graph that ingests 278 global/LATAM job APIs and ATS boards, ranks role fit, and compiles 1-page ATS PDFs with ReportLab.",
+                    p2_desc: "Two-phase concurrent ETL engine connected to an Obsidian Knowledge Graph ingesting 278 global/LATAM APIs and ATS boards, ranking fit, and compiling 1-page ATS PDFs with ReportLab.",
                     p3_title: "Multi-Agent AI Consulting Orchestrator",
                     p3_desc: "Stateful LangGraph architecture coordinating five specialized agents (Feasibility, Data Engineering, EDA, ML Architecture, Model Builder) with Human-in-the-Loop approval checkpoints.",
                     p4_title: "Music Intelligence & Autonomous Outreach Agent",
-                    p4_desc: "Multi-channel discovery agent combining Spotify Web API, Bandcamp scraping, and LiteLLM/Groq with Pydantic validation guardrails synced to a local Markdown CRM.",
+                    p4_desc: "Multi-channel artist discovery agent combining Spotify Web API metadata, Bandcamp scraping, and LiteLLM/Groq with strict Pydantic validation guardrails synced to a local Markdown CRM and automated SMTP dispatch.",
                     p5_title: "Containerized Microservices REST API",
                     p5_desc: "Production-oriented microservices stack with FastAPI, PostgreSQL 16, Redis, and Nginx reverse proxy on isolated Docker networks, backed by headless concurrency and latency test suites.",
                     p6_title: "Nexus OS: Low-Latency Linux Daemons",
@@ -433,10 +523,6 @@
                     cert_cloud: "Learning Path \u2197",
                     cert_profile: "Credentials \u2197",
                     stack_heading: "Technical Stack",
-                    st_data: "Data & ML",
-                    st_ai: "AI & Agents",
-                    st_backend: "Backend & DevOps",
-                    st_bi: "BI & Automation",
                     contact_title: "Let\u2019s build something reliable.",
                     contact_desc: "Available for remote international roles (US/LATAM time zones) and hybrid opportunities in Merida, Yucatan.",
                     footer_loc: "Merida, Yucatan, Mexico \u00b7 UTC-6"
@@ -448,10 +534,11 @@
                     nav_edu: "Educaci\u00f3n",
                     nav_stack: "Stack",
                     nav_contact: "Contacto",
-                    hero_eyebrow: "M\u00e9rida, M\u00e9xico (UTC-6) \u00b7 Ingl\u00e9s C1 Certificado \u00b7 Remoto e H\u00edbrido",
-                    hero_title: "Ingeniero de Datos e IA construyendo pipelines en producci\u00f3n y sistemas aut\u00f3nomos.",
-                    hero_lead: "Ingeniero especializado en pipelines ETL en Python, modelado SQL, Machine Learning predictivo y orquestaci\u00f3n de agentes LLM/RAG. Enfocado en arquitectura limpia, impacto medible y despliegue confiable.",
+                    hero_status: "Disponible Remoto e H\u00edbrido \u00b7 UTC-6",
+                    hero_title: "Ingeniero de Datos e IA construyendo <em>pipelines en producci\u00f3n</em> y sistemas aut\u00f3nomos.",
+                    hero_lead: "Ingeniero en M\u00e9rida, M\u00e9xico (Ingl\u00e9s C1 Certificado) especializado en pipelines ETL en Python, modelado SQL, ML predictivo y orquestaci\u00f3n LLM/RAG con impacto medible en negocio.",
                     hero_cta: "Descargar CV (PDF)",
+                    kpi_header: "IMPACTO VERIFICADO",
                     m1_label: "Transacciones ERP conciliadas",
                     m2_label: "ROC-AUC modelo de retenci\u00f3n",
                     m3_label: "Fuentes de datos y ATS automatizadas",
@@ -465,14 +552,14 @@
                     exp2_b1: "Extraje, normalic\u00e9 y analic\u00e9 conjuntos de datos acad\u00e9micos y socioecon\u00f3micos de m\u00faltiples cohortes en Python (Pandas) y R, aplicando pruebas de hip\u00f3tesis y modelado de correlaci\u00f3n para identificar factores de riesgo estudiantil.",
                     proj_heading: "Proyectos Seleccionados",
                     p1_title: "ETL de Ingresos ERP y ML Predictivo de Retenci\u00f3n",
-                    p1_desc: "Conciliaci\u00f3n automatizada de 6 a\u00f1os de ERP, segmentaci\u00f3n de inventario rezagado, scoring de propensi\u00f3n con Random Forest y guiones comerciales con LLM en Streamlit.",
+                    p1_desc: "Conciliaci\u00f3n automatizada de 6 a\u00f1os del ERP MicroSIP sobre 3,050 SKUs, segmentaci\u00f3n de inventario rezagado, scoring con Random Forest y guiones comerciales LLM en Streamlit.",
                     view_report: "Reporte \u2197",
                     p2_title: "Motor Aut\u00f3nomo de Inteligencia Laboral y CV ATS",
                     p2_desc: "Motor ETL concurrente en dos fases conectado a un Grafo de Conocimiento en Obsidian que ingiere 278 APIs/ATS globales y LATAM, eval\u00faa afinidad y compila CVs ATS de 1 p\u00e1gina en ReportLab.",
                     p3_title: "Orquestador Multi-Agente de Consultor\u00eda IA",
                     p3_desc: "Arquitectura con estado en LangGraph coordinando cinco agentes especializados (Viabilidad, Ingenier\u00eda de Datos, EDA, Arquitectura ML y Constructor de Modelos) con aprobaci\u00f3n Human-in-the-Loop.",
                     p4_title: "Agente de Inteligencia Musical y Outreach Aut\u00f3nomo",
-                    p4_desc: "Agente multicanal combinando Spotify Web API, scraping de Bandcamp y LiteLLM/Groq con validaciones estrictas en Pydantic sincronizadas a un CRM local en Markdown.",
+                    p4_desc: "Agente multicanal combinando Spotify Web API, scraping de Bandcamp y LiteLLM/Groq con validaciones estrictas en Pydantic sincronizadas a un CRM local en Markdown y env\u00edo SMTP automatizado.",
                     p5_title: "API REST de Microservicios en Contenedores",
                     p5_desc: "Stack de microservicios con FastAPI, PostgreSQL 16, Redis y proxy inverso Nginx sobre redes aisladas de Docker, validado con pruebas headless de concurrencia y latencia.",
                     p6_title: "Nexus OS: Daemons Linux de Baja Latencia",
@@ -484,10 +571,6 @@
                     cert_cloud: "Ruta de Aprendizaje \u2197",
                     cert_profile: "Credenciales \u2197",
                     stack_heading: "Stack Tecnol\u00f3gico",
-                    st_data: "Datos y ML",
-                    st_ai: "IA y Agentes",
-                    st_backend: "Backend y DevOps",
-                    st_bi: "BI y Automatizaci\u00f3n",
                     contact_title: "Construyamos algo s\u00f3lido.",
                     contact_desc: "Disponible para roles remotos internacionales (zonas horarias US/LATAM) y oportunidades h\u00edbridas en M\u00e9rida, Yucat\u00e1n.",
                     footer_loc: "M\u00e9rida, Yucat\u00e1n, M\u00e9xico \u00b7 UTC-6"
@@ -507,7 +590,7 @@
                 document.querySelectorAll('[data-i18n]').forEach(el => {
                     const key = el.getAttribute('data-i18n');
                     if (dict[key] !== undefined) {
-                        if (dict[key].includes('<strong>')) {
+                        if (dict[key].includes('<strong>') || dict[key].includes('<em>')) {
                             el.innerHTML = dict[key];
                         } else {
                             el.textContent = dict[key];
@@ -522,8 +605,7 @@
                 });
             }
 
-            const savedLang = localStorage.getItem('lang') || 'en';
-            applyLang(savedLang);
+            applyLang(localStorage.getItem('lang') || 'en');
             langBtns.forEach(btn => btn.addEventListener('click', () => applyLang(btn.dataset.lang)));
 
             // Theme toggle
@@ -546,6 +628,22 @@
             }
             applyTheme(htmlEl.getAttribute('data-theme') === 'dark');
             themeBtn.addEventListener('click', () => applyTheme(htmlEl.getAttribute('data-theme') !== 'dark'));
+
+            // Subtle scroll reveal
+            const revealEls = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const obs = new IntersectionObserver((entries) => {
+                    entries.forEach(e => {
+                        if (e.isIntersecting) {
+                            e.target.classList.add('is-visible');
+                            obs.unobserve(e.target);
+                        }
+                    });
+                }, { threshold: 0.08 });
+                revealEls.forEach(el => obs.observe(el));
+            } else {
+                revealEls.forEach(el => el.classList.add('is-visible'));
+            }
 
             document.getElementById('year').textContent = new Date().getFullYear();
         })();
